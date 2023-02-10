@@ -1,5 +1,5 @@
 xrun(64): 20.09-s009: (c) Copyright 1995-2021 Cadence Design Systems, Inc.
-TOOL:	xrun(64)	20.09-s009: Started on Feb 10, 2023 at 20:31:55 IST
+TOOL:	xrun(64)	20.09-s009: Started on Feb 10, 2023 at 20:38:19 IST
 xrun
 	-access +rwc
 	-sv
@@ -46,8 +46,8 @@ xrun
 	+SPEED=hs
 
 Recompiling... reason: file '../agents/phy_agent/usb_bulk_sequence_lib.sv' is newer than expected.
-	expected: Fri Feb 10 20:25:11 2023
-	actual:   Fri Feb 10 20:31:32 2023
+	expected: Fri Feb 10 20:31:32 2023
+	actual:   Fri Feb 10 20:38:02 2023
 Compiling UVM packages (uvm_pkg.sv cdns_uvm_pkg.sv) using uvmhome location /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d
 xmvlog: *W,NOTIND: unable to access -INCDIR ../sequences (No such file or directory).
 file: ../agents/phy_agent/phy_agent_pkg.sv
@@ -419,7 +419,7 @@ xmelab: *W,LVLFNC (../env/usb_pl_sb_core.sv,722|12): Unexpected result possible 
 		worklib.uvm_pkg:sv <0x45c29b0b>
 			streams:  20, words: 12694
 		worklib.uvm_pkg:sv <0x0be9a156>
-			streams:  23, words: 22580
+			streams:  23, words: 23968
 		worklib.uvm_pkg:sv <0x5a236690>
 			streams:  20, words: 12694
 		worklib.usb_pl_test_pkg:sv <0x6f59b586>
@@ -1133,49 +1133,89 @@ UVM_INFO ../agents/ep_agent/ep_model.sv(540) @ 879823139: uvm_test_top.env.ep.ep
 UVM_INFO ../agents/phy_agent/phy_monitor.sv(69) @ 879856471: uvm_test_top.env.phy.mon [PHY_MON] DUT response (131 bytes): c3 58 59 5a 5b 5c 5d 5e 5f 60 61 62 63 64 65 66 67 68 69 6a 6b 6c 6d 6e 6f 70 71 72 73 74 75 76 77 78 79 7a 7b 7c 7d 7e 7f 80 81 82 83 84 85 86 87 88 89 8a 8b 8c 8d 8e 8f 90 91 92 93 94 95 96 97 98 99 9a 9b 9c 9d 9e 9f a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 aa ab ac ad ae af b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 ba bb bc bd be bf c0 c1 c2 c3 c4 c5 c6 c7 c8 c9 ca cb cc cd ce cf d0 d1 d2 d3 d4 d5 d6 d7 fb 25
 UVM_INFO ../agents/phy_agent/usb_packet_sequence_lib.sv(534) @ 879873137: uvm_test_top.env.phy.sqr@@iso_in_hs_2trans_per_mf_seq [USB_RSP] DUT response (131 bytes): c3 58 59 5a 5b 5c 5d 5e 5f 60 61 62 63 64 65 66 67 68 69 6a 6b 6c 6d 6e 6f 70 71 72 73 74 75 76 77 78 79 7a 7b 7c 7d 7e 7f 80 81 82 83 84 85 86 87 88 89 8a 8b 8c 8d 8e 8f 90 91 92 93 94 95 96 97 98 99 9a 9b 9c 9d 9e 9f a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 aa ab ac ad ae af b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 ba bb bc bd be bf c0 c1 c2 c3 c4 c5 c6 c7 c8 c9 ca cb cc cd ce cf d0 d1 d2 d3 d4 d5 d6 d7 fb 25
 UVM_INFO ../agents/phy_agent/usb_bulk_sequence_lib.sv(3478) @ 879873137: uvm_test_top.env.phy.sqr@@iso_in_hs_2trans_per_mf_seq [HS_ISO_IN_2TRANS] Microframe 7 completed: two IN transactions
-UVM_INFO ../agents/phy_agent/usb_bulk_sequence_lib.sv(3487) @ 999851671: uvm_test_top.env.phy.sqr@@iso_in_hs_2trans_per_mf_seq [HS_ISO_IN_2TRANS] Completed 8 microframes with two IN transactions each
-UVM_INFO /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/base/uvm_objection.svh(1268) @ 999951671: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
-UVM_INFO ../agents/ep_agent/ep_model.sv(1256) @ 999951671: uvm_test_top.env.ep.ep_m [EP_MODEL] USB2 EP model [CTRL/BULK/INT/ISO] | OUT ok=0 dup=0 drop=0 | SETUP=0 | IN acked=16 resend=0 | unexpected=8
-UVM_INFO ../agents/phy_agent/phy_driver.sv(154) @ 999951671: uvm_test_top.env.phy.drv [phy_driver] PHY driver execution completed
-UVM_INFO ../agents/phy_agent/phy_monitor.sv(80) @ 999951671: uvm_test_top.env.phy.mon [phy_monitor] PHY monitor execution completed
-UVM_INFO ../env/usb_pl_scoreboard.sv(229) @ 999951671: uvm_test_top.env.scoreboard [usb_pl_scoreboard] rule statistics
+UVM_INFO ../agents/ep_agent/ep_model.sv(531) @ 999901669: uvm_test_top.env.ep.ep_m [TT_DEBUG] EP=2 TYPE=EP_ISO transaction_type=01
+UVM_INFO ../agents/ep_agent/ep_model.sv(540) @ 999901669: uvm_test_top.env.ep.ep_m [STALL_DEBUG] ep=2 pid=9 init=1 halted=0 expected_stalled=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(531) @ 999968333: uvm_test_top.env.ep.ep_m [TT_DEBUG] EP=2 TYPE=EP_ISO transaction_type=01
+UVM_INFO ../agents/ep_agent/ep_model.sv(540) @ 999968333: uvm_test_top.env.ep.ep_m [STALL_DEBUG] ep=2 pid=9 init=1 halted=0 expected_stalled=0
+UVM_WARNING ../agents/ep_agent/ep_model.sv(711) @ 999984999: uvm_test_top.env.ep.ep_m [EP_MODEL] unexpected rx_pid 0101
+UVM_INFO ../agents/ep_agent/ep_model.sv(531) @ 999984999: uvm_test_top.env.ep.ep_m [TT_DEBUG] EP=2 TYPE=EP_ISO transaction_type=01
+UVM_INFO ../agents/ep_agent/ep_model.sv(540) @ 999984999: uvm_test_top.env.ep.ep_m [STALL_DEBUG] ep=2 pid=9 init=1 halted=0 expected_stalled=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(531) @ 999984999: uvm_test_top.env.ep.ep_m [TT_DEBUG] EP=2 TYPE=EP_ISO transaction_type=01
+UVM_INFO ../agents/ep_agent/ep_model.sv(540) @ 999984999: uvm_test_top.env.ep.ep_m [STALL_DEBUG] ep=2 pid=9 init=1 halted=0 expected_stalled=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(531) @ 1000118327: uvm_test_top.env.ep.ep_m [TT_DEBUG] EP=2 TYPE=EP_ISO transaction_type=01
+UVM_INFO ../agents/ep_agent/ep_model.sv(540) @ 1000118327: uvm_test_top.env.ep.ep_m [STALL_DEBUG] ep=2 pid=9 init=1 halted=0 expected_stalled=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(531) @ 1000151659: uvm_test_top.env.ep.ep_m [TT_DEBUG] EP=2 TYPE=EP_ISO transaction_type=01
+UVM_INFO ../agents/ep_agent/ep_model.sv(540) @ 1000151659: uvm_test_top.env.ep.ep_m [STALL_DEBUG] ep=2 pid=9 init=1 halted=0 expected_stalled=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(531) @ 1000218323: uvm_test_top.env.ep.ep_m [TT_DEBUG] EP=2 TYPE=EP_ISO transaction_type=01
+UVM_INFO ../agents/ep_agent/ep_model.sv(540) @ 1000218323: uvm_test_top.env.ep.ep_m [STALL_DEBUG] ep=2 pid=9 init=1 halted=0 expected_stalled=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(647) @ 1000234989: uvm_test_top.env.ep.ep_m [EP_PID_DEBUG] TIME=1000235000 PID=9 endpoint_address=2 tgt_ep=2 rx_st=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(531) @ 1000234989: uvm_test_top.env.ep.ep_m [TT_DEBUG] EP=2 TYPE=EP_ISO transaction_type=01
+UVM_INFO ../agents/ep_agent/ep_model.sv(540) @ 1000234989: uvm_test_top.env.ep.ep_m [STALL_DEBUG] ep=2 pid=9 init=1 halted=0 expected_stalled=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(531) @ 1000234989: uvm_test_top.env.ep.ep_m [TT_DEBUG] EP=2 TYPE=EP_ISO transaction_type=01
+UVM_INFO ../agents/ep_agent/ep_model.sv(540) @ 1000234989: uvm_test_top.env.ep.ep_m [STALL_DEBUG] ep=2 pid=9 init=1 halted=0 expected_stalled=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(531) @ 1002434901: uvm_test_top.env.ep.ep_m [TT_DEBUG] EP=2 TYPE=EP_ISO transaction_type=01
+UVM_INFO ../agents/ep_agent/ep_model.sv(540) @ 1002434901: uvm_test_top.env.ep.ep_m [STALL_DEBUG] ep=2 pid=9 init=1 halted=0 expected_stalled=0
+UVM_INFO ../agents/phy_agent/phy_monitor.sv(69) @ 1002468233: uvm_test_top.env.phy.mon [PHY_MON] DUT response (131 bytes): 4b 19 1a 1b 1c 1d 1e 1f 20 21 22 23 24 25 26 27 28 29 2a 2b 2c 2d 2e 2f 30 31 32 33 34 35 36 37 38 39 3a 3b 3c 3d 3e 3f 40 41 42 43 44 45 46 47 48 49 4a 4b 4c 4d 4e 4f 50 51 52 53 54 55 56 57 58 59 5a 5b 5c 5d 5e 5f 60 61 62 63 64 65 66 67 68 69 6a 6b 6c 6d 6e 6f 70 71 72 73 74 75 76 77 78 79 7a 7b 7c 7d 7e 7f 80 81 82 83 84 85 86 87 88 89 8a 8b 8c 8d 8e 8f 90 91 92 93 94 95 96 97 98 de ae
+UVM_INFO ../agents/phy_agent/usb_packet_sequence_lib.sv(534) @ 1002484899: uvm_test_top.env.phy.sqr@@iso_in_hs_2trans_per_mf_seq [USB_RSP] DUT response (131 bytes): 4b 19 1a 1b 1c 1d 1e 1f 20 21 22 23 24 25 26 27 28 29 2a 2b 2c 2d 2e 2f 30 31 32 33 34 35 36 37 38 39 3a 3b 3c 3d 3e 3f 40 41 42 43 44 45 46 47 48 49 4a 4b 4c 4d 4e 4f 50 51 52 53 54 55 56 57 58 59 5a 5b 5c 5d 5e 5f 60 61 62 63 64 65 66 67 68 69 6a 6b 6c 6d 6e 6f 70 71 72 73 74 75 76 77 78 79 7a 7b 7c 7d 7e 7f 80 81 82 83 84 85 86 87 88 89 8a 8b 8c 8d 8e 8f 90 91 92 93 94 95 96 97 98 de ae
+UVM_INFO ../agents/ep_agent/ep_model.sv(531) @ 1002484899: uvm_test_top.env.ep.ep_m [TT_DEBUG] EP=2 TYPE=EP_ISO transaction_type=01
+UVM_INFO ../agents/ep_agent/ep_model.sv(540) @ 1002484899: uvm_test_top.env.ep.ep_m [STALL_DEBUG] ep=2 pid=9 init=1 halted=0 expected_stalled=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(531) @ 1002484899: uvm_test_top.env.ep.ep_m [TT_DEBUG] EP=2 TYPE=EP_ISO transaction_type=01
+UVM_INFO ../agents/ep_agent/ep_model.sv(540) @ 1002484899: uvm_test_top.env.ep.ep_m [STALL_DEBUG] ep=2 pid=9 init=1 halted=0 expected_stalled=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(531) @ 1002584895: uvm_test_top.env.ep.ep_m [TT_DEBUG] EP=2 TYPE=EP_ISO transaction_type=01
+UVM_INFO ../agents/ep_agent/ep_model.sv(540) @ 1002584895: uvm_test_top.env.ep.ep_m [STALL_DEBUG] ep=2 pid=9 init=1 halted=0 expected_stalled=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(647) @ 1002601561: uvm_test_top.env.ep.ep_m [EP_PID_DEBUG] TIME=1002602000 PID=9 endpoint_address=2 tgt_ep=2 rx_st=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(531) @ 1002601561: uvm_test_top.env.ep.ep_m [TT_DEBUG] EP=2 TYPE=EP_ISO transaction_type=01
+UVM_INFO ../agents/ep_agent/ep_model.sv(540) @ 1002601561: uvm_test_top.env.ep.ep_m [STALL_DEBUG] ep=2 pid=9 init=1 halted=0 expected_stalled=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(531) @ 1002601561: uvm_test_top.env.ep.ep_m [TT_DEBUG] EP=2 TYPE=EP_ISO transaction_type=01
+UVM_INFO ../agents/ep_agent/ep_model.sv(540) @ 1002601561: uvm_test_top.env.ep.ep_m [STALL_DEBUG] ep=2 pid=9 init=1 halted=0 expected_stalled=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(531) @ 1004801473: uvm_test_top.env.ep.ep_m [TT_DEBUG] EP=2 TYPE=EP_ISO transaction_type=01
+UVM_INFO ../agents/ep_agent/ep_model.sv(540) @ 1004801473: uvm_test_top.env.ep.ep_m [STALL_DEBUG] ep=2 pid=9 init=1 halted=0 expected_stalled=0
+UVM_INFO ../agents/phy_agent/phy_monitor.sv(69) @ 1004834805: uvm_test_top.env.phy.mon [PHY_MON] DUT response (131 bytes): c3 59 5a 5b 5c 5d 5e 5f 60 61 62 63 64 65 66 67 68 69 6a 6b 6c 6d 6e 6f 70 71 72 73 74 75 76 77 78 79 7a 7b 7c 7d 7e 7f 80 81 82 83 84 85 86 87 88 89 8a 8b 8c 8d 8e 8f 90 91 92 93 94 95 96 97 98 99 9a 9b 9c 9d 9e 9f a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 aa ab ac ad ae af b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 ba bb bc bd be bf c0 c1 c2 c3 c4 c5 c6 c7 c8 c9 ca cb cc cd ce cf d0 d1 d2 d3 d4 d5 d6 d7 d8 81 cd
+UVM_INFO ../agents/phy_agent/usb_packet_sequence_lib.sv(534) @ 1004851471: uvm_test_top.env.phy.sqr@@iso_in_hs_2trans_per_mf_seq [USB_RSP] DUT response (131 bytes): c3 59 5a 5b 5c 5d 5e 5f 60 61 62 63 64 65 66 67 68 69 6a 6b 6c 6d 6e 6f 70 71 72 73 74 75 76 77 78 79 7a 7b 7c 7d 7e 7f 80 81 82 83 84 85 86 87 88 89 8a 8b 8c 8d 8e 8f 90 91 92 93 94 95 96 97 98 99 9a 9b 9c 9d 9e 9f a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 aa ab ac ad ae af b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 ba bb bc bd be bf c0 c1 c2 c3 c4 c5 c6 c7 c8 c9 ca cb cc cd ce cf d0 d1 d2 d3 d4 d5 d6 d7 d8 81 cd
+UVM_INFO ../agents/phy_agent/usb_bulk_sequence_lib.sv(3478) @ 1004851471: uvm_test_top.env.phy.sqr@@iso_in_hs_2trans_per_mf_seq [HS_ISO_IN_2TRANS] Microframe 8 completed: two IN transactions
+UVM_INFO ../agents/phy_agent/usb_bulk_sequence_lib.sv(3487) @ 1124830005: uvm_test_top.env.phy.sqr@@iso_in_hs_2trans_per_mf_seq [HS_ISO_IN_2TRANS] Completed 8 microframes with two IN transactions each
+UVM_INFO /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/base/uvm_objection.svh(1268) @ 1124930005: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO ../agents/ep_agent/ep_model.sv(1256) @ 1124930005: uvm_test_top.env.ep.ep_m [EP_MODEL] USB2 EP model [CTRL/BULK/INT/ISO] | OUT ok=0 dup=0 drop=0 | SETUP=0 | IN acked=18 resend=0 | unexpected=9
+UVM_INFO ../agents/phy_agent/phy_driver.sv(154) @ 1124930005: uvm_test_top.env.phy.drv [phy_driver] PHY driver execution completed
+UVM_INFO ../agents/phy_agent/phy_monitor.sv(80) @ 1124930005: uvm_test_top.env.phy.mon [phy_monitor] PHY monitor execution completed
+UVM_INFO ../env/usb_pl_scoreboard.sv(229) @ 1124930005: uvm_test_top.env.scoreboard [usb_pl_scoreboard] rule statistics
   rule id                  checks   failures
   ------------------------------------------
-  SB_DATA_CRC16                16          0
-  SB_DATA_DIR                  16          0
-  SB_DATA_LEN                  16          0
-  SB_DATA_PAYLOAD              16          0
-  SB_DATA_PID                  32          0
-  SB_EP_ADDR                   16          0
-  SB_EP_REQ                    16          0
-  SB_EP_REQ_EARLY              16          0
-  SB_EP_REQ_STALL              16          0
-  SB_HS_ONLY                   16          0
-  SB_OUT_FRAME              59996          0
-  SB_RESP_EARLY                16          0
-  SB_RESP_KIND                 16          0
-  SB_RESP_LATE                 16          0
+  SB_DATA_CRC16                18          0
+  SB_DATA_DIR                  18          0
+  SB_DATA_LEN                  18          0
+  SB_DATA_PAYLOAD              18          0
+  SB_DATA_PID                  36          0
+  SB_EP_ADDR                   18          0
+  SB_EP_REQ                    18          0
+  SB_EP_REQ_EARLY              18          0
+  SB_EP_REQ_STALL              18          0
+  SB_HS_ONLY                   18          0
+  SB_OUT_FRAME              67495          0
+  SB_RESP_EARLY                18          0
+  SB_RESP_KIND                 18          0
+  SB_RESP_LATE                 18          0
   SB_RST_TX                     4          0
-  SB_SETUP_FRAME            59996          0
-  SB_STIM_BYTE                 24          0
-  SB_STIM_EOP               59924          0
-  SB_STIM_GAP                  23          0
-  SB_STIM_IDLE              59924          0
-  SB_STIM_SOP                  24          0
-  SB_STIM_TAIL                 24          0
-  SB_TX_COLLISION           59996          0
-  SB_TX_SHAPE                  16          0
-  SB_TX_SOP                  2080          0
-  SB_X_EP                   59994          0
-  SB_X_TX                   59994          0
+  SB_SETUP_FRAME            67495          0
+  SB_STIM_BYTE                 27          0
+  SB_STIM_EOP               67414          0
+  SB_STIM_GAP                  26          0
+  SB_STIM_IDLE              67414          0
+  SB_STIM_SOP                  27          0
+  SB_STIM_TAIL                 27          0
+  SB_TX_COLLISION           67495          0
+  SB_TX_SHAPE                  18          0
+  SB_TX_SOP                  2340          0
+  SB_X_EP                   67493          0
+  SB_X_TX                   67493          0
   ------------------------------------------
-  total                    422243          0
-  host packets: IN=16 SOF=8 
-  DUT packets : DATA0=8 DATA1=8 
-  addressed transactions by speed  LS=0 FS=0 HS=16
-  addressed transactions by type   CTRL=0 BULK=16 INT=0 ISO=0
+  total                    475020          0
+  host packets: IN=18 SOF=9 
+  DUT packets : DATA0=9 DATA1=9 
+  addressed transactions by speed  LS=0 FS=0 HS=18
+  addressed transactions by type   CTRL=0 BULK=18 INT=0 ISO=0
 
-UVM_INFO ../env/usb_pl_scoreboard.sv(231) @ 999951671: uvm_test_top.env.scoreboard [usb_pl_scoreboard] SCOREBOARD PASSED (0 warnings)
+UVM_INFO ../env/usb_pl_scoreboard.sv(231) @ 1124930005: uvm_test_top.env.scoreboard [usb_pl_scoreboard] SCOREBOARD PASSED (0 warnings)
 
 --- UVM Report catcher Summary ---
 
@@ -1190,28 +1230,28 @@ Number of caught UVM_WARNING reports :    0
 --- UVM Report Summary ---
 
 ** Report counts by severity
-UVM_INFO :  339
-UVM_WARNING :    9
+UVM_INFO :  378
+UVM_WARNING :   10
 UVM_ERROR :    0
 UVM_FATAL :    0
 ** Report counts by id
-[EP_MODEL]     9
-[EP_PID_DEBUG]    16
+[EP_MODEL]    10
+[EP_PID_DEBUG]    18
 [EP_RUN_DEBUG]     2
-[HS_ISO_IN_2TRANS]    11
+[HS_ISO_IN_2TRANS]    12
 [HS_PERIODIC_CONFIG]     1
-[PHY_MON]    16
+[PHY_MON]    18
 [RNTST]     1
 [RX_PATH_START]     1
-[STALL_DEBUG]   133
+[STALL_DEBUG]   149
 [TEST_DONE]     1
-[TT_DEBUG]   133
-[USB_RSP]    16
+[TT_DEBUG]   149
+[USB_RSP]    18
 [UVMTOP]     1
 [phy_driver]     2
 [phy_monitor]     2
 [usb_pl_scoreboard]     3
-Simulation complete via $finish(1) at time 999951671 PS + 44
+Simulation complete via $finish(1) at time 1124930005 PS + 44
 /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/base/uvm_root.svh:457     $finish;
 xcelium> exit
-TOOL:	xrun(64)	20.09-s009: Exiting on Feb 10, 2023 at 20:32:01 IST  (total: 00:00:06)
+TOOL:	xrun(64)	20.09-s009: Exiting on Feb 10, 2023 at 20:38:26 IST  (total: 00:00:07)
