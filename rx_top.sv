@@ -1,100 +1,197 @@
-//=============================================================================
-// usb_handshake_rx_top.sv  -  USB 2.0 handshake RECEIVER (STRUCTURAL ONLY)
-// No logic here: only wires and sub-block instances.
+//==============================================================================
+// usb2_dev_rx_pl.sv  -  TOP
 //
-//   usb_rx_packet_tracker      gating + PID-byte position
-//   usb_pid_checker            PID complement check, group, type   (comb)
-//   usb_handshake_classifier   ACK/NAK/STALL/NYET/ERR + legality   (comb)
-//   usb_handshake_length_monitor  exactly 1 byte before EOP
-//   usb_rx_pid_capture         holds PID decode until EOP
-//   usb_rx_result_qualifier    registered, prioritised result pulses
+// USB 2.0 / eUSB2V2 device RX protocol layer, built from two blocks:
 //
-// Link-layer assumptions: whole bytes only (no HS dribble), SOP may coincide
-// with first byte but not EOP, new SOP aborts, stray bytes/EOP ignored.
-// hs_mode_i / split_hs_phase_i sampled with the PID byte; hs_expected_i at EOP.
-//=============================================================================
-module usb_handshake_rx_top
-    import usb_pid_pkg::*;
-(
-    input  logic       clk,
-    input  logic       rst_n,
+//   u_fsm_err  (usb2_rx_fsm_err.sv)  byte intake, receive FSM, CRC / length / PID
+//                                    checks, error calculation, packet verdict,
+//                                    token context, turn-around timers
+//   u_buffer   (usb2_rx_buffer.sv)   payload ring, descriptor FIFO, output
+//                                    registers, SETUP data path
+//
+// The top only wires them together; ports and parameters are the same as the
+// previous single-module version. Block 10 (endpoint RX buffer) is outside.
+//
+// Wiring between the two blocks
+//   fsm_err -> buffer  : in_byte, payload_byte_take, payload_push, payload_cnt,
+//                        pkt_err_any, ctx_is_setup, pkt_drop, data_commit,
+//                        setup_start, verdict_done, pkt_deliver, info_*
+//   buffer  -> fsm_err : ring_full, desc_full
+//
+// Compile order: usb2_rx_buffer.sv, usb2_rx_fsm_err.sv, usb2_dev_rx_pl.sv
+//==============================================================================
+module rx_protocol_top #(
+    parameter int LIM_LS  = 1320,  // turn-around limits, eop to sop, in clk cycles (60 MHz)
+    parameter int LIM_FS  = 165,
+    parameter int LIM_HS  = 102,
+    parameter int LIM_HSX = 60,    // speed = 11 (eUSB2V2), TTIMEOUT = 1 us
+    parameter int DESC_AW = 2      // descriptor FIFO depth = 2**DESC_AW packets
+) (
+    input  logic        clk,
+    input  logic        rst_n,           // asynchronous, active low
+    input  logic [1:0]  speed,           // 00 low, 01 full, 10 high, 11 eUSB2V2 HSx
+    input  logic        rsp_expected,    // TX side: end of own IN data packet, ACK expected
 
-    input  logic [7:0] rx_byte_i,
-    input  logic       rx_byte_valid_i,
-    input  logic       rx_sop_i,
-    input  logic       rx_eop_i,
+    // ---- PHY
+    input  logic        sop,
+    input  logic        eop,
+    input  logic        rx_active,
+    input  logic [7:0]  rx_byte,
+    input  logic        rx_byte_valid,
+    input  logic        stuff_err,
+    input  logic        sync_err,
+    input  logic        align_err,
+    input  logic        line_err,        // PHY line error
 
-    input  logic       hs_mode_i,
-    input  logic       split_hs_phase_i,
-    input  logic       hs_expected_i,
 
-    output hs_type_e   handshake_type_o,
-    output logic       handshake_valid_o,
-    output logic       err_pid_o,
-    output logic       err_length_o,
-    output logic       err_unsupported_o,
-    output logic       err_unexpected_o
+    // ---- to block 10 (and TX side for rx_pid)
+    output logic        bt_pid_valid,    // 1 clk, one cycle after rx_byte (PID byte): PID check good
+    output logic        rx_pkt_valid,
+    output logic [3:0]  rx_pid,
+    output logic [3:0]  rx_ep_num,
+    output logic [6:0]  rx_addr,
+    output logic [7:0]  rx_payload,      // committed payload, one byte per clock
+    output logic        rx_payload_valid,
+    output logic        rx_payload_last, // with rx_payload_valid: last payload byte of the packet
+
+    // ---- to TX side (valid in the DONE cycle)
+    output logic        tx_pid_valid,
+    output logic        tx_ack,
+    output logic        tx_err,
+
+    // ---- error reporting
+    output logic [9:0]  rx_err_flags,    // 0 sync, 1 pid, 2 crc5, 3 crc16, 4 stuff, 5 len, 6 align, 7 false eop,
+                                         // 8 line_err, 9 timeout_err (host ACK / data did not arrive in time)
+
+    // ---- SOF
+    output logic        rx_sof_valid,
+
+    // ---- SETUP data to device
+    output logic [7:0]  setup_data,
+    output logic        setup_valid,
+    output logic        setup_last
 );
 
-    // tracker
-    logic       byte_v, eop_v, is_pid_byte;
-    // PID checker
-    logic       pid_chk_ok;
-    pid_group_e pid_group;
-    pid_type_e  pid_type;
-    // classifier
-    hs_type_e   hs_type_comb;
-    logic       hs_is_legal_comb, hs_is_unsupported_comb;
-    // length monitor
-    logic [7:0] len_byte_count;
-    logic       len_eop_ok, len_error;
-    // PID capture
-    logic       pend_pid_error;
-    hs_type_e   pend_hs_type;
-    logic       pend_hs_legal, pend_hs_unsupported;
+    // fsm_err -> buffer
+    logic [7:0]  in_byte;
+    logic        payload_byte_take, payload_push;
+    logic [10:0] payload_cnt;
+    logic        pkt_err_any, ctx_is_setup;
+    logic        pkt_drop, data_commit, setup_start;
+    logic        verdict_done, pkt_deliver;
+    logic [3:0]  info_pid, info_ep;
+    logic [6:0]  info_addr;
+    logic        info_is_data, info_is_setup;
+    logic [10:0] info_len;
 
-    usb_rx_packet_tracker u_tracker (
-        .clk(clk), .rst_n(rst_n),
-        .rx_sop_i(rx_sop_i), .rx_byte_valid_i(rx_byte_valid_i), .rx_eop_i(rx_eop_i),
-        .byte_v_o(byte_v), .eop_v_o(eop_v), .is_pid_byte_o(is_pid_byte)
+    // buffer -> fsm_err
+    logic        ring_full, desc_full;
+
+    // Single verdict output rx_pkt_valid = "a packet is released to block 10 / TX": the
+    // pulse that comes from the descriptor FIFO, together with rx_pid / rx_ep_num /
+    // rx_addr and the payload stream that belong to that packet. Failed and ignored
+    // packets are never released, so they raise no rx_pkt_valid:
+    //   - error  -> reported by tx_err (valid in DONE) and rx_err_flags
+    //   - ignore -> nothing is sent to block 10 or TX (no handshake, no payload)
+    //--------------------------------------------------------------------------
+    // Block 1: FSM + error calculation
+    //--------------------------------------------------------------------------
+    usb2_rx_fsm_err #(
+        .LIM_LS (LIM_LS),
+        .LIM_FS (LIM_FS),
+        .LIM_HS (LIM_HS),
+        .LIM_HSX(LIM_HSX)
+    ) u_fsm_err (
+        .clk               (clk),
+        .rst_n             (rst_n),
+        .speed             (speed),
+        .rsp_expected      (rsp_expected),
+
+        .sop               (sop),
+        .eop               (eop),
+        .rx_active         (rx_active),
+        .rx_byte           (rx_byte),
+        .rx_byte_valid     (rx_byte_valid),
+        .stuff_err         (stuff_err),
+        .sync_err          (sync_err),
+        .align_err         (align_err),
+        .line_err          (line_err),
+
+
+        .ring_full         (ring_full),
+        .desc_full         (desc_full),
+
+        .in_byte           (in_byte),
+        .payload_byte_take (payload_byte_take),
+        .payload_push      (payload_push),
+        .payload_cnt       (payload_cnt),
+        .pkt_err_any       (pkt_err_any),
+        .ctx_is_setup      (ctx_is_setup),
+        .pkt_drop          (pkt_drop),
+        .data_commit       (data_commit),
+        .setup_start       (setup_start),
+
+        .verdict_done      (verdict_done),
+        .pkt_deliver       (pkt_deliver),
+        .info_pid          (info_pid),
+        .info_addr         (info_addr),
+        .info_ep           (info_ep),
+        .info_is_data      (info_is_data),
+        .info_is_setup     (info_is_setup),
+        .info_len          (info_len),
+
+        .bt_pid_valid      (bt_pid_valid),
+        .tx_pid_valid      (tx_pid_valid),
+        .tx_ack            (tx_ack),
+        .tx_err            (tx_err),
+
+        .rx_err_flags      (rx_err_flags),
+
+        .rx_sof_valid      (rx_sof_valid)
     );
 
-    usb_pid_checker u_pid_checker (
-        .pid_byte_i(rx_byte_i), .pid_chk_ok_o(pid_chk_ok),
-        .pid_group_o(pid_group), .pid_type_o(pid_type)
+    //--------------------------------------------------------------------------
+    // Block 2: buffer
+    //--------------------------------------------------------------------------
+    usb2_rx_buffer #(
+        .DESC_AW(DESC_AW)
+    ) u_buffer (
+        .clk               (clk),
+        .rst_n             (rst_n),
+
+        .in_byte           (in_byte),
+        .payload_byte_take (payload_byte_take),
+        .payload_push      (payload_push),
+        .payload_cnt       (payload_cnt),
+        .pkt_err_any       (pkt_err_any),
+        .ctx_is_setup      (ctx_is_setup),
+        .pkt_drop          (pkt_drop),
+        .data_commit       (data_commit),
+        .setup_start       (setup_start),
+
+        .verdict_done      (verdict_done),
+        .pkt_deliver       (pkt_deliver),
+        .info_pid          (info_pid),
+        .info_addr         (info_addr),
+        .info_ep           (info_ep),
+        .info_is_data      (info_is_data),
+        .info_is_setup     (info_is_setup),
+        .info_len          (info_len),
+
+        .ring_full         (ring_full),
+        .desc_full         (desc_full),
+
+        .rx_pkt_valid      (rx_pkt_valid),
+        .rx_pid            (rx_pid),
+        .rx_ep_num         (rx_ep_num),
+        .rx_addr           (rx_addr),
+        .rx_payload        (rx_payload),
+        .rx_payload_valid  (rx_payload_valid),
+        .rx_payload_last   (rx_payload_last),
+
+        .setup_data        (setup_data),
+        .setup_valid       (setup_valid),
+        .setup_last        (setup_last)
     );
 
-    usb_handshake_classifier u_hs_classifier (
-        .pid_group_i(pid_group), .pid_type_i(pid_type),
-        .hs_mode_i(hs_mode_i), .split_hs_phase_i(split_hs_phase_i),
-        .hs_type_o(hs_type_comb), .hs_is_legal_o(hs_is_legal_comb),
-        .hs_is_unsupported_o(hs_is_unsupported_comb)
-    );
-
-    usb_handshake_length_monitor u_len_monitor (
-        .clk(clk), .rst_n(rst_n),
-        .sop_i(rx_sop_i), .byte_strobe_i(byte_v), .eop_i(eop_v),
-        .byte_count_o(len_byte_count), .eop_ok_o(len_eop_ok), .length_error_o(len_error)
-    );
-
-    usb_rx_pid_capture u_pid_capture (
-        .clk(clk), .rst_n(rst_n),
-        .sop_i(rx_sop_i), .capture_i(is_pid_byte),
-        .pid_chk_ok_i(pid_chk_ok), .hs_type_i(hs_type_comb),
-        .hs_is_legal_i(hs_is_legal_comb), .hs_is_unsupported_i(hs_is_unsupported_comb),
-        .pend_pid_error_o(pend_pid_error), .pend_hs_type_o(pend_hs_type),
-        .pend_hs_legal_o(pend_hs_legal), .pend_hs_unsupported_o(pend_hs_unsupported)
-    );
-
-    usb_rx_result_qualifier u_qualifier (
-        .clk(clk), .rst_n(rst_n),
-        .eop_v_i(eop_v), .len_error_i(len_error), .len_eop_ok_i(len_eop_ok),
-        .hs_expected_i(hs_expected_i),
-        .pend_pid_error_i(pend_pid_error), .pend_hs_type_i(pend_hs_type),
-        .pend_hs_legal_i(pend_hs_legal), .pend_hs_unsupported_i(pend_hs_unsupported),
-        .handshake_type_o(handshake_type_o), .handshake_valid_o(handshake_valid_o),
-        .err_pid_o(err_pid_o), .err_length_o(err_length_o),
-        .err_unsupported_o(err_unsupported_o), .err_unexpected_o(err_unexpected_o)
-    );
-
-endmodule : usb_handshake_rx_top
+endmodule
