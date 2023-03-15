@@ -6,8 +6,12 @@ package phy_agent_pkg;
     `include "phy_tx.sv"
     `include "phy_rsp.sv"
     `include "phy_sqr.sv"
-    `include "phy_sequence.sv"
-    `include "phy_control_sequence.sv"
+
+    `include "usb_packet_sequence_lib.sv"
+    `include "usb_seq_common.sv"
+    `include "usb_control_sequence_lib.sv"
+    `include "usb_interrupt_sequence_lib.sv"
+
     `include "phy_driver.sv"
     `include "phy_monitor.sv"
 

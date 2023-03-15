@@ -34,10 +34,11 @@ module bt_fsm_controller (
     localparam logic [3:0] PID_DATA2 = 4'b0111;
     localparam logic [3:0] PID_MDATA = 4'b1111;
 
-        typedef enum logic [1:0] {
+        typedef enum logic [2:0] {
         IDLE,
         WAIT_EOP_REF,
         MEASURE_TURNAROUND,
+        STOP_TIMER,
         CHECK_TURNAROUND
     } state_t;
 
@@ -122,11 +123,15 @@ module bt_fsm_controller (
 
                 MEASURE_TURNAROUND: begin
                     if (phy_packet_start)
-                        next_state = CHECK_TURNAROUND;
+                        next_state = STOP_TIMER;
                     else if (threshold_reached)
                         next_state = IDLE;
                 end
 
+                STOP_TIMER: begin
+                    next_state = CHECK_TURNAROUND;
+                end
+              
                 CHECK_TURNAROUND: begin
                     next_state = IDLE;
                 end
@@ -162,8 +167,12 @@ module bt_fsm_controller (
                 end
 
                 MEASURE_TURNAROUND: begin
-                    if (!phy_packet_start && !threshold_reached)
+                    if (!threshold_reached)
                         timer_enable = 1'b1;
+                end
+
+                STOP_TIMER: begin
+                    timer_enable = 1'b0;
                 end
 
                 CHECK_TURNAROUND: begin

@@ -8,6 +8,6 @@ package usb_pl_test_pkg;
     import usb_pl_env_pkg::*;
 
     `include "usb_pl_base_test.sv"
-    `include "usb_pl_test.sv"
+    `include "usb_pl_seq_tests.sv"
 
 endpackage

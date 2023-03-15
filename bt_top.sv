@@ -11,14 +11,14 @@ module bt_top #(
     parameter logic [1:0] TYPE_INTERRUPT   = 2'b10,
     parameter logic [1:0] TYPE_ISOCHRONOUS = 2'b11,
 
-    parameter logic [31:0] FS_TURNAROUND_MIN = 32'd0,
-    parameter logic [31:0] FS_TURNAROUND_MAX = 32'd0,
+    parameter logic [31:0] FS_TURNAROUND_MIN = 32'd17,
+    parameter logic [31:0] FS_TURNAROUND_MAX = 32'd54,
 
-    parameter logic [31:0] LS_TURNAROUND_MIN = 32'd0,
-    parameter logic [31:0] LS_TURNAROUND_MAX = 32'd0,
+    parameter logic [31:0] LS_TURNAROUND_MIN = 32'd134,
+    parameter logic [31:0] LS_TURNAROUND_MAX = 32'd433,
 
-    parameter logic [31:0] HS_TURNAROUND_MIN = 32'd0,
-    parameter logic [31:0] HS_TURNAROUND_MAX = 32'd0
+    parameter logic [31:0] HS_TURNAROUND_MIN = 32'd2,
+    parameter logic [31:0] HS_TURNAROUND_MAX = 32'd40
 )(
     input  logic clk,
     input  logic rst_n,

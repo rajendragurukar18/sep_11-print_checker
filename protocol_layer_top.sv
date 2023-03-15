@@ -3,14 +3,14 @@ module      protocol_layer_top      #(
 
     parameter int                           COUNTER_WIDTH       =   32      ,
 
-    parameter logic [COUNTER_WIDTH-1:0]     FS_TURNAROUND_MIN   =   0       ,
-    parameter logic [COUNTER_WIDTH-1:0]     FS_TURNAROUND_MAX   =   0       ,
+    parameter logic [COUNTER_WIDTH-1:0]     FS_TURNAROUND_MIN   =   17      ,
+    parameter logic [COUNTER_WIDTH-1:0]     FS_TURNAROUND_MAX   =   54      ,
 
-    parameter logic [COUNTER_WIDTH-1:0]     LS_TURNAROUND_MIN   =   0       ,
-    parameter logic [COUNTER_WIDTH-1:0]     LS_TURNAROUND_MAX   =   0       ,
+    parameter logic [COUNTER_WIDTH-1:0]     LS_TURNAROUND_MIN   =   13      ,
+    parameter logic [COUNTER_WIDTH-1:0]     LS_TURNAROUND_MAX   =   43      ,
 
-    parameter logic [COUNTER_WIDTH-1:0]     HS_TURNAROUND_MIN   =   0       ,
-    parameter logic [COUNTER_WIDTH-1:0]     HS_TURNAROUND_MAX   =   0
+    parameter logic [COUNTER_WIDTH-1:0]     HS_TURNAROUND_MIN   =   2       ,
+    parameter logic [COUNTER_WIDTH-1:0]     HS_TURNAROUND_MAX   =   40
 
 )  
 
@@ -22,15 +22,18 @@ module      protocol_layer_top      #(
     input   logic           clk                         ,
     input   logic           rst_n                       ,
 
+
 //-------------------TRANSACTION SPEED SIGNAL FROM THE ANALOG---------
 
 
     input   logic   [1:0]   speed                       ,
 
+
 //--------------------FROM THE ENDPOINT TOP-----------------------------
 
 
     input   logic   [1:0]   transaction_type            ,
+
 
 //----------------FROM THE ENDPOINT TOP TO TX_TOP------------------------
 
@@ -44,12 +47,17 @@ module      protocol_layer_top      #(
     input   logic   [1:0]   transaction_per_frame       ,
     input   logic           endpoint_nyet               ,
     input   logic           send_zlp                    ,
+    input   logic           endpoint_underrun           ,
+    input   logic   [15:0]  endpoint_toggle_clr         ,
+
 
 //---------------FROM THE TX_TOP TO THE ENDPOINT-------------------------
 
 
     output  logic           payload_request             ,
     output  logic           payload_ready               ,
+    output  logic           in_transaction_ack_valid    ,
+
 
 //----------------FROM THE TX_TOP TO THE PHY TOP-------------------------
 
@@ -58,6 +66,7 @@ module      protocol_layer_top      #(
     output  logic           tx_byte_valid               ,
     output  logic           tx_byte_sop                 ,
     output  logic           tx_byte_eop                 ,
+    output  logic           force_bitstuff_err          ,
 
 
 //----------------FROM THE PHY TOP TO THE TX_TOP-------------------------
@@ -83,24 +92,26 @@ module      protocol_layer_top      #(
 
 
     output  logic   [3:0]   endpoint_address            ,
-    output  logic   [6:0]   device_address              ,                       
     output  logic   [7:0]   payload_out                 ,             
     output  logic           payload_out_last            ,        
     output  logic           payload_out_valid           , 
-    output  logic   [3:0]   pid_out                     ,
-    output  logic           pid_valid                   ,
+
 
 //--------------FROM THE RX_TOP TO THE DEVICE FRAME WORK----------------
 
 
     output  logic   [7:0]   setup_data                  ,              
     output  logic           setup_valid                 ,             
-    output  logic           setup_last                  , 
-
-//--------------FROM THE DEVICE FRAME WORK TO RX_TOP--------------------
+    output  logic           setup_last                  ,
 
 
-    input   logic           ep_q_ok                                     
+//--------------FROM THE ENDPOINT TOP TO THE RX_TOP---------------------
+
+    
+    input   logic   [6:0]   device_address              ,
+    input   logic           device_addr_valid           ,
+    input   logic   [15:0]  endpoint_enable             
+               
 
                             )                           ;
 
@@ -111,6 +122,8 @@ module      protocol_layer_top      #(
 
 localparam  logic   [3:0]       S_OUT       =   4'h1    ;
 localparam  logic   [3:0]       S_IN        =   4'h9    ;
+localparam  logic   [3:0]       SETUP       =   4'hD    ;
+localparam  logic   [3:0]       DATA0       =   4'h3    ;
 
 
 //---------------------INTERNAL WIRE DECLARATION------------------------
@@ -119,35 +132,54 @@ localparam  logic   [3:0]       S_IN        =   4'h9    ;
 logic               tx_pid_valid                        ;
 logic  [3:0]        pid_in                              ;
 logic               bt_timeout                          ;
-logic               in_transaction_ack_valid            ;
 logic               mf_start_indicator                  ;
 logic               bt_pid_valid                        ;
 logic               bt_timeout_status                   ;
 logic               bt_timing_valid                     ;
-logic   [9:0]       error_flags                         ;             
+logic   [11:0]      error_flags                         ;             
 logic               error_valid                         ;  
 logic               error_detected                      ;
-logic               rx_payload_valid                    ;
-logic               rx_pkt_valid                        ;  
 logic               send_setup_ack                      ;
 logic   [3:0]       prev_pid                            ;
+logic   [3:0]       sec_prev_pid                        ;
 logic               reg_send_zlp                        ;
 logic               rx_send_zlp                         ;
 logic               send_setup_zlp_w                    ;
+logic               error_bit                           ;
+logic               prev_error_detected                 ;
+logic               rx_space_available                  ;
 
 
 //--------------------------------GLUE LOGIC-----------------------------
 
 
-assign      bt_timeout          =   bt_timeout_status       &&  bt_timing_valid         ;
-assign      error_detected      =   ( error_flags > 10'd0 ) &&  error_valid             ;
-assign      payload_out_valid   =   rx_payload_valid        &&  rx_pkt_valid            ;
-assign      send_setup_ack      =   setup_valid             &&  setup_last              ;
-assign      reg_send_zlp        =   ( prev_pid == S_OUT )   &&  tx_pid_valid    && ( pid_in == S_IN ) && ( error_flags == 10'd0 )   ;
-assign      send_setup_zlp_w    =   send_zlp                ||  rx_send_zlp             ;
-assign      pid_out             =   pid_in                                              ;
-assign      pid_valid           =   bt_pid_valid                                        ;
+assign      error_bit           =   (error_flags > 12'd0)                                   ;
+assign      error_detected      =   error_bit                   &&  error_valid             ;
+assign      bt_timeout          =   bt_timeout_status           &&  bt_timing_valid         ;
+assign      send_setup_ack      =   ( prev_pid  ==  SETUP  )    &&  ( pid_in == DATA0 )     ; 
+assign      reg_send_zlp        =   ( sec_prev_pid == S_OUT )   &&  tx_pid_valid            && ( pid_in == S_IN ) &&  !error_bit  ;
+assign      send_setup_zlp_w    =   send_zlp                    ||  rx_send_zlp             ;
+assign      rx_space_available  =   endpoint_space_available    &&  endpoint_stalled        ;
 
+
+always_ff@(posedge clk or negedge rst_n)
+begin
+
+    if(!rst_n) begin
+
+        prev_pid        <=  4'd0        ;
+        sec_prev_pid    <=  4'd0        ;
+
+    end
+
+    else if(tx_pid_valid) begin
+
+        prev_pid        <=  pid_in      ;
+        sec_prev_pid    <=  prev_pid    ;
+
+    end
+
+end
 
 
 
@@ -155,10 +187,10 @@ always_ff@(posedge clk or negedge rst_n)
 begin
 
     if(!rst_n)
-        prev_pid    <=  4'd0        ;
+        prev_error_detected     <=  1'd0            ;
 
-    else if(tx_pid_valid)
-        prev_pid    <=  pid_in      ;
+    else if(error_valid)
+        prev_error_detected     <=  error_bit       ;
 
 end
 
@@ -205,12 +237,19 @@ tx_top_protocol         tx_top_instance                                 (
         .frame_transaction          (transaction_per_frame)             ,
         .endpoint_address           (endpoint_address)                  ,
         .mf_start_indicator         (mf_start_indicator)                ,
+        .underrun                   (endpoint_underrun)                 ,
+        .prev_error_detected        (prev_error_detected)               ,
+        .endpoint_toggle_clr        (endpoint_toggle_clr)               ,
+        .payload_data_last          (payload_out_last)                  ,
+        .setup_data_last            (setup_last)                        ,
+
         .tx_byte                    (tx_byte)                           ,
         .tx_byte_valid              (tx_byte_valid)                     ,
         .tx_byte_start              (tx_byte_sop)                       ,
         .tx_byte_end                (tx_byte_eop)                       ,
         .payload_request            (payload_request)                   ,
-        .payload_ready              (payload_ready)              
+        .payload_ready              (payload_ready)                     ,
+        .force_bitstuff_err         (force_bitstuff_err)    
 
 
                                     )                                   ;
@@ -271,24 +310,26 @@ rx_protocol_top         rx_top_instance                                 (
         .rx_byte_valid              (rx_byte_valid)                     ,
         .speed                      (speed)                             ,
         .rsp_expected               (bt_timeout)                        ,
+        .set_address                (device_address)                    ,
+        .set_addr_valid             (device_addr_valid)                 ,
+        .endpoint_enable            (endpoint_enable)                   ,
+        .ep_space_available         (rx_space_available)                ,
+        .ep_type                    (transaction_type)                  ,
+
         .rx_ep_num                  (endpoint_address)                  ,
-        .rx_addr                    (device_address)                    ,
         .setup_data                 (setup_data)                        ,
         .setup_valid                (setup_valid)                       ,
         .setup_last                 (setup_last)                        ,
         .rx_payload                 (payload_out)                       ,
         .rx_payload_last            (payload_out_last)                  ,
-        .rx_payload_valid           (rx_payload_valid)                  ,
-        .rx_pkt_valid               (rx_pkt_valid)                      ,
+        .rx_payload_valid           (payload_out_valid)                 ,
         .rx_err_flags               (error_flags)                       ,
         .tx_pid_valid               (tx_pid_valid)                      ,
         .bt_pid_valid               (bt_pid_valid)                      ,
         .tx_ack                     (in_transaction_ack_valid)          ,
         .tx_err                     (error_valid)                       ,
         .rx_pid                     (pid_in)                            ,
-       // .ep_q_ok                    (ep_q_ok)                           ,
         .rx_sof_valid               (mf_start_indicator)                
-     //   .ep_type                    (transaction_type)              
 
 
                                     )                                   ;     

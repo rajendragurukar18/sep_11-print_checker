@@ -20,6 +20,10 @@ module      transmiting_controller                      (
     input   logic           bt_timeout                  ,
     input   logic           send_setup_ack              ,
     input   logic           tx_ready                    ,
+    input   logic           underrun                    ,
+    input   logic           prev_error_detected         ,
+    input   logic           payload_data_last           ,
+    input   logic           setup_data_last             ,
 
     output  logic           send_data_pid               ,
     output  logic           send_data_packet            ,
@@ -37,7 +41,10 @@ module      transmiting_controller                      (
     output  logic           crc_initialize              ,
     output  logic           is_in_transaction           ,
     output  logic           send_zeros                  ,
-    output  logic           send_data1_pid  
+    output  logic           send_data1_pid              ,
+    output  logic           send_crc_lsb_comp           ,
+    output  logic           send_crc_msb_comp           ,
+    output  logic           force_bitstuff_err  
 
 
 )                                                       ;
@@ -45,16 +52,21 @@ module      transmiting_controller                      (
 
 
 localparam  ISOCHRONUS  =   2'b11   ;
+localparam  LOW_SPEED   =   2'b00   ;
+localparam  FULL_SPEED  =   2'b01   ;
 localparam  HIGH_SPEED  =   2'b10   ;
 localparam  CONTROL     =   2'b00   ;
 
 
 
-typedef enum logic  [3:0]   {
+typedef enum logic  [4:0]   {
+
 
     IDLE                            ,
     IN_TRANSACTION                  ,
     OUT_TRANSACTION                 ,
+    WAIT_OUT_DATA_PID               ,
+    CHECK_SETUP_ERROR               ,
     PING                            ,
     ISSUE_DATA_REQUEST              ,
     NACK                            ,
@@ -67,7 +79,10 @@ typedef enum logic  [3:0]   {
     SEND_CRC_MSB                    ,
     SEND_ZLP_PID                    ,
     SEND_FIRST_ZERO_BYTE            ,
-    SEND_SECOND_ZERO_BYTE
+    SEND_SECOND_ZERO_BYTE           ,
+    SEND_CRC_COMP_LSB               ,
+    SEND_CRC_COMP_MSB
+
 
     }   state_t                     ;
 
@@ -75,16 +90,39 @@ typedef enum logic  [3:0]   {
 state_t     present_state, next_state   ;
 
 
-logic   is_isochronus       ;
-logic   is_high_speed       ;
-logic   is_control          ;
-logic   is_pid_ping_packet  ;
+logic   is_isochronus           ;
+logic   is_high_speed           ;
+logic   is_control              ;
+logic   is_pid_ping_packet      ;
+logic   force_bitstuff_err_w    ;
+logic   hs_crc_comp             ;
+logic   underrun_taken          ;
 
 
-assign  is_isochronus       =   ( transaction_type  ==  ISOCHRONUS  )               ;
-assign  is_high_speed       =   ( speed             ==  HIGH_SPEED  )               ;
-assign  is_control          =   ( transaction_type  ==  CONTROL     )               ;
-assign  is_pid_ping_packet  =   ( is_pid_ping   &&  is_high_speed   )               ;
+
+assign  is_isochronus           =   ( transaction_type  ==  ISOCHRONUS  )                                       ;
+assign  is_high_speed           =   ( speed             ==  HIGH_SPEED  )                                       ;
+assign  is_control              =   ( transaction_type  ==  CONTROL     )                                       ;
+assign  is_pid_ping_packet      =   ( is_pid_ping   &&  is_high_speed   )                                       ;
+assign  force_bitstuff_err_w    =   ((speed ==  FULL_SPEED ) || ( speed ==  LOW_SPEED )) && underrun_taken      ;
+assign  hs_crc_comp             =   is_high_speed   && underrun_taken                                           ;
+
+
+
+always_ff@(posedge clk or negedge rst_n)
+begin
+
+    if(!rst_n)
+        underrun_taken  <=  1'd0        ;
+
+    else if(present_state == IDLE)
+        underrun_taken  <=  1'd0        ;
+
+    else if(data_valid  && underrun)
+        underrun_taken  <=  1'd1        ;
+
+end
+
 
 
 always_ff@(posedge clk or negedge rst_n)
@@ -106,17 +144,15 @@ begin
 
         IDLE :  begin
 
-            if(is_control && send_setup_ack)
-                next_state  =   ACK     ;
+             if(pid_valid) begin
 
-            else if(pid_valid) begin
+                case({is_pid_in_i,is_pid_out_i,is_pid_ping_packet,send_setup_ack})
 
-                case({is_pid_in_i,is_pid_out_i,is_pid_ping_packet})
-
-                    3'b100 : next_state =  IN_TRANSACTION   ;
-                    3'b010 : next_state =  OUT_TRANSACTION  ;
-                    3'b001 : next_state =  PING             ;
-                    default: next_state =  IDLE             ; 
+                    4'b1000 : next_state =  IN_TRANSACTION      ;
+                    4'b0100 : next_state =  OUT_TRANSACTION     ;
+                    4'b0010 : next_state =  PING                ;
+                    4'b0001 : next_state =  CHECK_SETUP_ERROR   ;
+                    default : next_state =  IDLE                ; 
 
                 endcase
 
@@ -124,6 +160,20 @@ begin
 
             else
                     next_state  =   IDLE        ;
+
+            end
+
+
+            CHECK_SETUP_ERROR   :   begin
+
+                if(error_detected || prev_error_detected)
+                    next_state  =  IDLE                 ;
+
+                else if(setup_data_last)
+                    next_state  =  ACK                  ;
+
+                else 
+                    next_state  =   CHECK_SETUP_ERROR   ;
 
             end
 
@@ -178,11 +228,14 @@ begin
 
             TRANSMITT_DATA : begin
 
-                if(data_last && tx_ready)
-                    next_state  =   SEND_CRC_MSB    ;
+                if(data_last && tx_ready && hs_crc_comp)
+                    next_state  =   SEND_CRC_COMP_MSB   ;
+
+                else if(data_last && tx_ready && ~hs_crc_comp)
+                    next_state  =   SEND_CRC_MSB        ;
 
                 else
-                    next_state  =   TRANSMITT_DATA  ;
+                    next_state  =   TRANSMITT_DATA      ;
 
             end
 
@@ -209,22 +262,63 @@ begin
             end
 
 
+            SEND_CRC_COMP_MSB : begin
+
+                if(tx_ready)
+                    next_state  =   SEND_CRC_COMP_LSB   ;
+
+                else
+                    next_state  =   SEND_CRC_COMP_MSB   ;
+
+            end
+
+
+            SEND_CRC_COMP_LSB : begin
+
+                if(tx_ready)
+                    next_state  =   IDLE                ;
+
+                else
+                    next_state  =   SEND_CRC_COMP_LSB   ;
+
+            end
+
+
             OUT_TRANSACTION : begin
     
                     if(is_isochronus || error_detected)
-                            next_state  =   IDLE    ;
+                            next_state  =   IDLE            ;
 
-                    else if(is_high_speed && endpoint_nyet)
-                            next_state  =   NYET    ;
+                    else if(pid_valid)
+                        next_state  =   WAIT_OUT_DATA_PID   ;
 
-                    else if(endpoint_stalled)
-                            next_state  =   STALL   ;
+                    else 
+                        next_state  =   OUT_TRANSACTION     ;
 
-                    else if(~space_available) 
-                            next_state  =   NACK    ;
+                end
 
-                    else
-                            next_state  =   ACK     ;
+
+            WAIT_OUT_DATA_PID   :   begin
+
+
+               if(error_detected || prev_error_detected)
+                   next_state  =   IDLE                ;
+
+               else if(is_high_speed && endpoint_nyet)
+                   next_state  =   NYET                ;
+
+               else if(endpoint_stalled)
+                   next_state  =   STALL               ;
+
+               else if(~space_available) 
+                   next_state  =   NACK                ;
+
+               else if(payload_data_last)
+                   next_state  =   ACK                 ;
+               
+               else 
+                        next_state  =   WAIT_OUT_DATA_PID   ;
+
             end
 
 
@@ -244,6 +338,7 @@ begin
 
             end
 
+
             SEND_ZLP_PID    :   begin
 
                 if(tx_ready) 
@@ -254,6 +349,7 @@ begin
 
             end
 
+
             SEND_FIRST_ZERO_BYTE    :   begin
 
                 if(tx_ready)
@@ -263,6 +359,7 @@ begin
                     next_state  =   SEND_FIRST_ZERO_BYTE    ;
 
             end
+
 
             SEND_SECOND_ZERO_BYTE  :   begin
 
@@ -296,6 +393,7 @@ begin
 
             end
 
+
             STALL   : begin
 
                 if(tx_ready)
@@ -317,17 +415,16 @@ begin
 
             end
 
-/*
+
             default : begin
 
                 next_state  =   IDLE    ;
 
             end
-*/
 
-        endcase
+    endcase
 
-    end
+end
 
 
 
@@ -355,8 +452,38 @@ begin
             is_in_transaction       =   1'b0    ;
             send_zeros              =   1'b0    ;
             send_data1_pid          =   1'b0    ;
+            send_crc_lsb_comp       =   1'b0    ;
+            send_crc_msb_comp       =   1'b0    ;
+            force_bitstuff_err      =   1'b0    ;
 
         end
+
+
+        CHECK_SETUP_ERROR : begin
+
+            send_data_pid           =   1'b0    ;   
+            send_data_packet        =   1'b0    ;
+            send_crc_byte0_packet   =   1'b0    ;
+            send_crc_byte1_packet   =   1'b0    ;
+            send_ack_packet         =   1'b0    ;
+            send_nack_packet        =   1'b0    ;
+            send_stall_packet       =   1'b0    ;
+            send_nyet_packet        =   1'b0    ;   
+            tx_byte_valid           =   1'b0    ;    
+            tx_byte_start           =   1'b0    ;      
+            tx_byte_end             =   1'b0    ;
+            data_request            =   1'b0    ;
+            data_ready              =   1'b0    ;
+            crc_initialize          =   1'b0    ;
+            is_in_transaction       =   1'b0    ;
+            send_zeros              =   1'b0    ;
+            send_data1_pid          =   1'b0    ;
+            send_crc_lsb_comp       =   1'b0    ;
+            send_crc_msb_comp       =   1'b0    ;
+            force_bitstuff_err      =   1'b0    ;
+
+        end
+
 
         IN_TRANSACTION : begin
 
@@ -377,8 +504,12 @@ begin
             is_in_transaction       =   1'b0    ;
             send_zeros              =   1'b0    ;
             send_data1_pid          =   1'b0    ;
+            send_crc_lsb_comp       =   1'b0    ;
+            send_crc_msb_comp       =   1'b0    ;
+            force_bitstuff_err      =   1'b0    ;
 
         end
+
 
         ISSUE_DATA_REQUEST : begin
 
@@ -399,8 +530,12 @@ begin
             is_in_transaction       =   1'b0    ;
             send_zeros              =   1'b0    ;
             send_data1_pid          =   1'b0    ;
+            send_crc_lsb_comp       =   1'b0    ;
+            send_crc_msb_comp       =   1'b0    ;
+            force_bitstuff_err      =   1'b0    ;
 
         end
+
 
         ISSUE_DATA_PID : begin
 
@@ -418,11 +553,15 @@ begin
             data_request            =   1'b0    ;
             data_ready              =   1'b0    ;
             crc_initialize          =   1'b1    ;
-            is_in_transaction       =   1'b0    ;
+            is_in_transaction       =   tx_ready;
             send_zeros              =   1'b0    ;
             send_data1_pid          =   1'b0    ;
+            send_crc_lsb_comp       =   1'b0    ;
+            send_crc_msb_comp       =   1'b0    ;
+            force_bitstuff_err      =   force_bitstuff_err_w    ;
 
         end
+
 
         TRANSMITT_DATA : begin
 
@@ -443,6 +582,9 @@ begin
             is_in_transaction       =   1'b0    ;
             send_zeros              =   1'b0    ;
             send_data1_pid          =   1'b0    ;
+            send_crc_lsb_comp       =   1'b0    ;
+            send_crc_msb_comp       =   1'b0    ;
+            force_bitstuff_err      =   1'b0    ;
 
         end
 
@@ -466,8 +608,12 @@ begin
             is_in_transaction       =   1'b0    ;
             send_zeros              =   1'b0    ;
             send_data1_pid          =   1'b0    ;
+            send_crc_lsb_comp       =   1'b0    ;
+            send_crc_msb_comp       =   1'b0    ;
+            force_bitstuff_err      =   1'b0    ;
 
         end
+
 
         NACK : begin
 
@@ -488,6 +634,9 @@ begin
             is_in_transaction       =   1'b0    ;
             send_zeros              =   1'b0    ;
             send_data1_pid          =   1'b0    ;
+            send_crc_lsb_comp       =   1'b0    ;
+            send_crc_msb_comp       =   1'b0    ;
+            force_bitstuff_err      =   1'b0    ;
 
         end
 
@@ -511,6 +660,9 @@ begin
             is_in_transaction       =   1'b0    ;
             send_zeros              =   1'b0    ;
             send_data1_pid          =   1'b0    ;
+            send_crc_lsb_comp       =   1'b0    ;
+            send_crc_msb_comp       =   1'b0    ;
+            force_bitstuff_err      =   1'b0    ;
 
         end
 
@@ -534,8 +686,12 @@ begin
             is_in_transaction       =   1'b0    ;
             send_zeros              =   1'b0    ;
             send_data1_pid          =   1'b0    ;
+            send_crc_lsb_comp       =   1'b0    ;
+            send_crc_msb_comp       =   1'b0    ;
+            force_bitstuff_err      =   1'b0    ;
 
         end
+
 
         SEND_CRC_MSB : begin
 
@@ -553,11 +709,15 @@ begin
             data_request            =   1'b0    ;
             data_ready              =   1'b0    ;
             crc_initialize          =   1'b0    ;
-            is_in_transaction       =   1'b1    ;
+            is_in_transaction       =   1'b0    ;
             send_zeros              =   1'b0    ;
             send_data1_pid          =   1'b0    ;
+            send_crc_lsb_comp       =   1'b0    ;
+            send_crc_msb_comp       =   1'b0    ;
+            force_bitstuff_err      =   1'b0    ;
 
         end
+
 
         OUT_TRANSACTION : begin
 
@@ -578,8 +738,38 @@ begin
             is_in_transaction       =   1'b0    ;
             send_zeros              =   1'b0    ;
             send_data1_pid          =   1'b0    ;
+            send_crc_lsb_comp       =   1'b0    ;
+            send_crc_msb_comp       =   1'b0    ;
+            force_bitstuff_err      =   1'b0    ;
 
         end
+
+        WAIT_OUT_DATA_PID : begin
+
+            send_data_pid           =   1'b0    ;   
+            send_data_packet        =   1'b0    ;
+            send_crc_byte0_packet   =   1'b0    ;
+            send_crc_byte1_packet   =   1'b0    ;
+            send_ack_packet         =   1'b0    ;
+            send_nack_packet        =   1'b0    ;
+            send_stall_packet       =   1'b0    ;
+            send_nyet_packet        =   1'b0    ;   
+            tx_byte_valid           =   1'b0    ;    
+            tx_byte_start           =   1'b0    ;      
+            tx_byte_end             =   1'b0    ;
+            data_request            =   1'b0    ;
+            data_ready              =   1'b0    ;
+            crc_initialize          =   1'b0    ;
+            is_in_transaction       =   1'b0    ;
+            send_zeros              =   1'b0    ;
+            send_data1_pid          =   1'b0    ;
+            send_crc_lsb_comp       =   1'b0    ;
+            send_crc_msb_comp       =   1'b0    ;
+            force_bitstuff_err      =   1'b0    ;
+
+        end
+
+
 
         NYET : begin
 
@@ -600,8 +790,12 @@ begin
             is_in_transaction       =   1'b0    ;
             send_zeros              =   1'b0    ;
             send_data1_pid          =   1'b0    ;
+            send_crc_lsb_comp       =   1'b0    ;
+            send_crc_msb_comp       =   1'b0    ;
+            force_bitstuff_err      =   1'b0    ;
 
         end
+
 
         PING : begin
 
@@ -622,8 +816,12 @@ begin
             is_in_transaction       =   1'b0    ;
             send_zeros              =   1'b0    ;
             send_data1_pid          =   1'b1    ;
+            send_crc_lsb_comp       =   1'b0    ;
+            send_crc_msb_comp       =   1'b0    ;
+            force_bitstuff_err      =   1'b0    ;
 
         end
+
 
         SEND_ZLP_PID : begin
 
@@ -644,8 +842,12 @@ begin
             is_in_transaction       =   1'b0    ;
             send_zeros              =   1'b0    ;
             send_data1_pid          =   1'b1    ;
+            send_crc_lsb_comp       =   1'b0    ;
+            send_crc_msb_comp       =   1'b0    ;
+            force_bitstuff_err      =   1'b0    ;
 
         end
+
 
         SEND_FIRST_ZERO_BYTE    : begin
 
@@ -666,10 +868,14 @@ begin
             is_in_transaction       =   1'b0    ;
             send_zeros              =   1'b1    ;
             send_data1_pid          =   1'b0    ;
+            send_crc_lsb_comp       =   1'b0    ;
+            send_crc_msb_comp       =   1'b0    ;
+            force_bitstuff_err      =   1'b0    ;
 
         end
 
-            SEND_SECOND_ZERO_BYTE : begin
+
+        SEND_SECOND_ZERO_BYTE : begin
 
             send_data_pid           =   1'b0    ;   
             send_data_packet        =   1'b0    ;
@@ -688,9 +894,65 @@ begin
             is_in_transaction       =   1'b0    ;
             send_zeros              =   1'b1    ;
             send_data1_pid          =   1'b0    ;
+            send_crc_lsb_comp       =   1'b0    ;
+            send_crc_msb_comp       =   1'b0    ;
+            force_bitstuff_err      =   1'b0    ;
 
         end
-/*
+
+
+        SEND_CRC_COMP_LSB : begin
+
+            send_data_pid           =   1'b0    ;   
+            send_data_packet        =   1'b0    ;
+            send_crc_byte0_packet   =   1'b0    ;
+            send_crc_byte1_packet   =   1'b0    ;
+            send_ack_packet         =   1'b0    ;
+            send_nack_packet        =   1'b0    ;
+            send_stall_packet       =   1'b0    ;
+            send_nyet_packet        =   1'b0    ;   
+            tx_byte_valid           =   1'b1    ;    
+            tx_byte_start           =   1'b0    ;      
+            tx_byte_end             =   1'b1    ;
+            data_request            =   1'b0    ;
+            data_ready              =   1'b0    ;
+            crc_initialize          =   1'b0    ;
+            is_in_transaction       =   1'b0    ;
+            send_zeros              =   1'b0    ;
+            send_data1_pid          =   1'b0    ;
+            send_crc_lsb_comp       =   1'b1    ;
+            send_crc_msb_comp       =   1'b0    ;
+            force_bitstuff_err      =   1'b0    ;
+
+        end
+
+
+        SEND_CRC_COMP_MSB : begin
+
+            send_data_pid           =   1'b0    ;   
+            send_data_packet        =   1'b0    ;
+            send_crc_byte0_packet   =   1'b0    ;
+            send_crc_byte1_packet   =   1'b0    ;
+            send_ack_packet         =   1'b0    ;
+            send_nack_packet        =   1'b0    ;
+            send_stall_packet       =   1'b0    ;
+            send_nyet_packet        =   1'b0    ;   
+            tx_byte_valid           =   1'b1    ;    
+            tx_byte_start           =   1'b0    ;      
+            tx_byte_end             =   1'b0    ;
+            data_request            =   1'b0    ;
+            data_ready              =   1'b0    ;
+            crc_initialize          =   1'b0    ;
+            is_in_transaction       =   1'b0    ;
+            send_zeros              =   1'b0    ;
+            send_data1_pid          =   1'b0    ;
+            send_crc_lsb_comp       =   1'b0    ;
+            send_crc_msb_comp       =   1'b1    ;
+            force_bitstuff_err      =   1'b0    ;
+
+        end
+
+
         default : begin
 
             send_data_pid           =   1'b0    ;   
@@ -710,9 +972,11 @@ begin
             is_in_transaction       =   1'b0    ;
             send_zeros              =   1'b0    ;
             send_data1_pid          =   1'b0    ;
+            send_crc_lsb_comp       =   1'b0    ;
+            send_crc_msb_comp       =   1'b0    ;
+            force_bitstuff_err      =   1'b0    ;
 
         end
-*/
 
 
     endcase
