@@ -1,5 +1,5 @@
 xrun(64): 20.09-s009: (c) Copyright 1995-2021 Cadence Design Systems, Inc.
-TOOL:	xrun(64)	20.09-s009: Started on Mar 19, 2023 at 11:43:15 IST
+TOOL:	xrun(64)	20.09-s009: Started on Mar 19, 2023 at 12:00:35 IST
 xrun
 	-access +rwc
 	-sv
@@ -49,8 +49,8 @@ xrun
 	+UVM_VERBOSITY=UVM_DEBUG
 
 Recompiling... reason: file '../agents/phy_agent/usb_bulk_sequence_lib.sv' is newer than expected.
-	expected: Sun Mar 19 11:19:34 2023
-	actual:   Sun Mar 19 11:42:17 2023
+	expected: Sun Mar 19 11:42:17 2023
+	actual:   Sun Mar 19 12:00:01 2023
 Compiling UVM packages (uvm_pkg.sv cdns_uvm_pkg.sv) using uvmhome location /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d
 xmvlog: *W,NOTIND: unable to access -INCDIR ../sequences (No such file or directory).
 file: ../agents/phy_agent/phy_agent_pkg.sv
@@ -95,19 +95,19 @@ xmelab: *W,DSEMEL: This SystemVerilog design will be simulated as per IEEE 1800-
 xmelab: *W,LVLFNC (../env/usb_pl_sb_core.sv,722|12): Unexpected result possible when index function has side effects.
 ................... Done
 	Generating native compiled code:
-		worklib.uvm_pkg:sv <0x58d2e0ed>
+		worklib.uvm_pkg:sv <0x54ec34c8>
 			streams:  20, words: 14680
-		worklib.uvm_pkg:sv <0x073b4945>
+		worklib.uvm_pkg:sv <0x5b6ab0fc>
 			streams:  20, words: 15505
-		worklib.uvm_pkg:sv <0x55749b4c>
+		worklib.uvm_pkg:sv <0x4aaa5c2f>
 			streams:  20, words: 15122
-		worklib.uvm_pkg:sv <0x437f4662>
+		worklib.uvm_pkg:sv <0x68e87f2f>
 			streams:  20, words: 14844
-		worklib.uvm_pkg:sv <0x6947c9ea>
+		worklib.uvm_pkg:sv <0x5baef65d>
 			streams:  20, words: 14680
-		worklib.uvm_pkg:sv <0x0f54a318>
+		worklib.uvm_pkg:sv <0x35562e02>
 			streams:  20, words: 14680
-		worklib.uvm_pkg:sv <0x2ec99e51>
+		worklib.uvm_pkg:sv <0x59f2517e>
 			streams:  20, words: 17045
 		worklib.uvm_pkg:sv <0x189f8ca5>
 			streams:  23, words: 40849
@@ -123,319 +123,319 @@ xmelab: *W,LVLFNC (../env/usb_pl_sb_core.sv,722|12): Unexpected result possible 
 			streams:  23, words: 23701
 		worklib.uvm_pkg:sv <0x16b7ed8c>
 			streams:  23, words: 23377
-		worklib.uvm_pkg:sv <0x076679a1>
+		worklib.uvm_pkg:sv <0x5edac48c>
 			streams:  20, words: 15222
-		worklib.uvm_pkg:sv <0x39a5f446>
+		worklib.uvm_pkg:sv <0x7d335df3>
 			streams:  20, words: 15476
-		worklib.uvm_pkg:sv <0x5c9e5d51>
+		worklib.uvm_pkg:sv <0x5e79f21b>
 			streams:  20, words: 15222
-		worklib.uvm_pkg:sv <0x20231cb5>
+		worklib.uvm_pkg:sv <0x05ae8710>
 			streams:  20, words: 15252
 		worklib.uvm_pkg:sv <0x47dae9fe>
 			streams:  23, words: 23890
-		worklib.uvm_pkg:sv <0x13e5a3df>
+		worklib.uvm_pkg:sv <0x2402a6b2>
 			streams:  20, words: 15252
-		worklib.uvm_pkg:sv <0x4c2976a2>
+		worklib.uvm_pkg:sv <0x5d156fac>
 			streams:  20, words: 12694
-		worklib.uvm_pkg:sv <0x283f246a>
+		worklib.uvm_pkg:sv <0x4411b76d>
 			streams:  20, words: 12694
 		worklib.uvm_pkg:sv <0x44d38359>
 			streams:  22, words: 20765
-		worklib.uvm_pkg:sv <0x1eedca07>
+		worklib.uvm_pkg:sv <0x18f6c6a5>
 			streams:  20, words: 12694
 		worklib.uvm_pkg:sv <0x02322a74>
 			streams:  23, words: 31684
-		worklib.uvm_pkg:sv <0x58aad457>
+		worklib.uvm_pkg:sv <0x32c60642>
 			streams:  20, words: 12694
 		worklib.uvm_pkg:sv <0x1100d167>
 			streams:  23, words: 26210
-		worklib.uvm_pkg:sv <0x2f47ccb8>
+		worklib.uvm_pkg:sv <0x7fdc3008>
 			streams:  20, words: 12694
 		worklib.uvm_pkg:sv <0x60d78c63>
 			streams:  23, words: 21025
-		worklib.uvm_pkg:sv <0x7245d651>
+		worklib.uvm_pkg:sv <0x2cf90fe5>
 			streams:  20, words: 12694
-		worklib.uvm_pkg:sv <0x1ca8edaf>
+		worklib.uvm_pkg:sv <0x4c6fe4f6>
 			streams:  21, words: 13117
 		worklib.uvm_pkg:sv <0x7f4580df>
 			streams:  23, words: 21149
-		worklib.uvm_pkg:sv <0x0fff6fe2>
+		worklib.uvm_pkg:sv <0x3200729d>
 			streams:  21, words: 13117
 		worklib.uvm_pkg:sv <0x7e404778>
 			streams:  23, words: 21181
-		worklib.uvm_pkg:sv <0x329fba3b>
+		worklib.uvm_pkg:sv <0x4a0509ab>
 			streams:  21, words: 13117
 		worklib.uvm_pkg:sv <0x5d0b7275>
 			streams:  23, words: 22286
-		worklib.uvm_pkg:sv <0x0f84fb71>
+		worklib.uvm_pkg:sv <0x085ebb87>
 			streams:  20, words: 12694
 		worklib.uvm_pkg:sv <0x56353a21>
 			streams:  22, words: 20765
-		worklib.uvm_pkg:sv <0x63a1b061>
+		worklib.uvm_pkg:sv <0x22acb1ce>
 			streams:  21, words: 13117
 		worklib.uvm_pkg:sv <0x2109bae4>
 			streams:  22, words: 20736
 		worklib.phy_agent_pkg:sv <0x7ae2b67e>
 			streams:  22, words: 20979
-		worklib.uvm_pkg:sv <0x0d8b2323>
+		worklib.uvm_pkg:sv <0x2dabb70b>
 			streams:  21, words: 13175
 		worklib.uvm_pkg:sv <0x1d24e72e>
 			streams:  23, words: 21789
-		worklib.uvm_pkg:sv <0x60f0e50d>
+		worklib.uvm_pkg:sv <0x1d20d9e8>
 			streams:  22, words: 13598
 		worklib.uvm_pkg:sv <0x5867f9f0>
 			streams:  23, words: 21789
-		worklib.uvm_pkg:sv <0x1c6e70ca>
+		worklib.uvm_pkg:sv <0x6260d542>
 			streams:  20, words: 12694
 		worklib.uvm_pkg:sv <0x000f9e5a>
 			streams:  23, words: 34416
-		worklib.uvm_pkg:sv <0x5451eb62>
+		worklib.uvm_pkg:sv <0x69aef61d>
 			streams:  21, words: 13117
 		worklib.uvm_pkg:sv <0x5355363b>
 			streams:  23, words: 26067
-		worklib.uvm_pkg:sv <0x7e69d978>
+		worklib.uvm_pkg:sv <0x510ff0b5>
 			streams:  20, words: 12694
 		worklib.uvm_pkg:sv <0x0c56c8b3>
 			streams:  23, words: 24887
-		worklib.uvm_pkg:sv <0x7f782bac>
+		worklib.uvm_pkg:sv <0x7a7c9a85>
 			streams:  21, words: 13117
 		worklib.uvm_pkg:sv <0x1d7b7d97>
 			streams:  23, words: 27709
-		worklib.uvm_pkg:sv <0x33703f33>
+		worklib.uvm_pkg:sv <0x1f0cc98a>
 			streams:  20, words: 12694
 		worklib.uvm_pkg:sv <0x76de8040>
 			streams:  23, words: 27104
-		worklib.uvm_pkg:sv <0x09e45a0a>
+		worklib.uvm_pkg:sv <0x5b51c72a>
 			streams:  21, words: 13062
 		worklib.uvm_pkg:sv <0x5ea0d08f>
 			streams:  23, words: 25947
-		worklib.uvm_pkg:sv <0x35df6dd7>
+		worklib.uvm_pkg:sv <0x2c3679b5>
 			streams:  21, words: 13062
 		worklib.uvm_pkg:sv <0x70a79433>
 			streams:  23, words: 26779
 		worklib.phy_agent_pkg:sv <0x45fe2cfe>
 			streams:  23, words: 21939
-		worklib.uvm_pkg:sv <0x5f3d3c25>
+		worklib.uvm_pkg:sv <0x58e77cd3>
 			streams:  20, words: 12694
 		worklib.uvm_pkg:sv <0x78b09256>
 			streams:  23, words: 23362
-		worklib.uvm_pkg:sv <0x7122d7ff>
+		worklib.uvm_pkg:sv <0x510243d7>
 			streams:  21, words: 13018
 		worklib.uvm_pkg:sv <0x7ad67925>
 			streams:  23, words: 23488
-		worklib.uvm_pkg:sv <0x5f369dfb>
+		worklib.uvm_pkg:sv <0x72377cea>
 			streams:  20, words: 12694
 		worklib.uvm_pkg:sv <0x79381115>
 			streams:  24, words: 36090
-		worklib.uvm_pkg:sv <0x33d0dd72>
+		worklib.uvm_pkg:sv <0x1763509c>
 			streams:  20, words: 12694
 		worklib.uvm_pkg:sv <0x67a889b9>
 			streams:  23, words: 30888
-		worklib.uvm_pkg:sv <0x3b9d696c>
+		worklib.uvm_pkg:sv <0x6fefff50>
 			streams:  20, words: 12694
 		worklib.uvm_pkg:sv <0x1af3ff8d>
 			streams:  23, words: 32791
-		worklib.uvm_pkg:sv <0x42c48398>
+		worklib.uvm_pkg:sv <0x72343d94>
 			streams:  20, words: 12694
 		worklib.uvm_pkg:sv <0x204f3fd0>
 			streams:  23, words: 30092
-		worklib.uvm_pkg:sv <0x656b804a>
+		worklib.uvm_pkg:sv <0x3b053db3>
 			streams:  20, words: 12694
 		worklib.uvm_pkg:sv <0x6238fb33>
 			streams:  23, words: 29218
-		worklib.uvm_pkg:sv <0x5e1a90ff>
+		worklib.uvm_pkg:sv <0x68dc5d2f>
 			streams:  20, words: 12694
 		worklib.uvm_pkg:sv <0x7bb2e0a5>
 			streams:  23, words: 24810
-		worklib.uvm_pkg:sv <0x5d5b5e41>
+		worklib.uvm_pkg:sv <0x488e3697>
 			streams:  20, words: 12694
 		worklib.uvm_pkg:sv <0x51c78dd0>
 			streams:  24, words: 41579
-		worklib.uvm_pkg:sv <0x4363958d>
+		worklib.uvm_pkg:sv <0x20899427>
 			streams:  20, words: 12694
 		worklib.uvm_pkg:sv <0x10d58658>
 			streams:  23, words: 33226
-		worklib.uvm_pkg:sv <0x7e5a3470>
+		worklib.uvm_pkg:sv <0x22dfe723>
 			streams:  20, words: 12694
 		worklib.uvm_pkg:sv <0x1a47be12>
 			streams:  24, words: 25294
-		worklib.uvm_pkg:sv <0x539cbc8c>
+		worklib.uvm_pkg:sv <0x23fcd9f0>
 			streams:  20, words: 12694
 		worklib.uvm_pkg:sv <0x70bd3616>
 			streams:  23, words: 42329
-		worklib.uvm_pkg:sv <0x3922f0f5>
+		worklib.uvm_pkg:sv <0x4c05d652>
 			streams:  20, words: 12694
 		worklib.uvm_pkg:sv <0x684a4f9f>
 			streams:  23, words: 29037
-		worklib.uvm_pkg:sv <0x14383bc1>
+		worklib.uvm_pkg:sv <0x18a2a0e9>
 			streams:  20, words: 12694
 		worklib.uvm_pkg:sv <0x3392bd65>
 			streams:  23, words: 30234
-		worklib.uvm_pkg:sv <0x08ffa1a5>
+		worklib.uvm_pkg:sv <0x57807520>
 			streams:  20, words: 12694
 		worklib.uvm_pkg:sv <0x7fcf5a9f>
 			streams:  23, words: 45306
-		worklib.uvm_pkg:sv <0x66a1b51d>
+		worklib.uvm_pkg:sv <0x2dd07da8>
 			streams:  21, words: 13117
 		worklib.uvm_pkg:sv <0x204cf7ec>
 			streams:  23, words: 28317
 		worklib.phy_agent_pkg:sv <0x0077fe6b>
 			streams:  23, words: 22065
-		worklib.uvm_pkg:sv <0x689b737a>
+		worklib.uvm_pkg:sv <0x642d79bd>
 			streams:  21, words: 13117
 		worklib.uvm_pkg:sv <0x33344232>
 			streams:  23, words: 31460
-		worklib.uvm_pkg:sv <0x1c44d63c>
+		worklib.uvm_pkg:sv <0x52ab9416>
 			streams:  21, words: 13112
 		worklib.uvm_pkg:sv <0x6c75d9ec>
 			streams:  23, words: 35084
-		worklib.uvm_pkg:sv <0x03b7cef6>
+		worklib.uvm_pkg:sv <0x60ee6c16>
 			streams:  21, words: 13355
-		worklib.uvm_pkg:sv <0x09098e79>
+		worklib.uvm_pkg:sv <0x2e50a3b5>
 			streams:  20, words: 12694
 		worklib.uvm_pkg:sv <0x12c7b850>
 			streams:  23, words: 24645
-		worklib.uvm_pkg:sv <0x49c377cb>
+		worklib.uvm_pkg:sv <0x7461fb11>
 			streams:  20, words: 12694
 		worklib.uvm_pkg:sv <0x2c970228>
 			streams:  23, words: 24702
-		worklib.uvm_pkg:sv <0x644b70aa>
+		worklib.uvm_pkg:sv <0x76b700b7>
 			streams:  20, words: 12694
-		worklib.uvm_pkg:sv <0x37843a32>
+		worklib.uvm_pkg:sv <0x221e7c80>
 			streams:  20, words: 12694
 		worklib.uvm_pkg:sv <0x39679503>
 			streams:  23, words: 29588
-		worklib.uvm_pkg:sv <0x3efce63d>
+		worklib.uvm_pkg:sv <0x44c4dce5>
 			streams:  20, words: 12694
 		worklib.uvm_pkg:sv <0x0d4469a6>
 			streams:  23, words: 26507
-		worklib.uvm_pkg:sv <0x2903578e>
+		worklib.uvm_pkg:sv <0x43176ee1>
 			streams:  21, words: 13117
 		worklib.uvm_pkg:sv <0x4799f316>
 			streams:  23, words: 23262
-		worklib.uvm_pkg:sv <0x594e7869>
+		worklib.uvm_pkg:sv <0x52d220ed>
 			streams:  22, words: 13671
 		worklib.uvm_pkg:sv <0x1473a5f3>
 			streams:  23, words: 30242
-		worklib.uvm_pkg:sv <0x0ea8f6ae>
+		worklib.uvm_pkg:sv <0x7eb6043d>
 			streams:  21, words: 13117
 		worklib.uvm_pkg:sv <0x6c90d079>
 			streams:  23, words: 30456
-		worklib.uvm_pkg:sv <0x415ff800>
+		worklib.uvm_pkg:sv <0x56451a9e>
 			streams:  21, words: 13117
 		worklib.uvm_pkg:sv <0x54702a2b>
 			streams:  23, words: 26016
-		worklib.uvm_pkg:sv <0x0ab4d730>
+		worklib.uvm_pkg:sv <0x34043f2c>
 			streams:  21, words: 13117
 		worklib.uvm_pkg:sv <0x5326a12e>
 			streams:  23, words: 32060
-		worklib.uvm_pkg:sv <0x5d675b52>
+		worklib.uvm_pkg:sv <0x562a27ad>
 			streams:  21, words: 13117
 		worklib.uvm_pkg:sv <0x0b1fdc14>
 			streams:  23, words: 30113
-		worklib.uvm_pkg:sv <0x4cb054ed>
+		worklib.uvm_pkg:sv <0x177aafcf>
 			streams:  21, words: 13117
 		worklib.uvm_pkg:sv <0x28742e9a>
 			streams:  23, words: 33234
-		worklib.uvm_pkg:sv <0x742fe8f6>
+		worklib.uvm_pkg:sv <0x4049eae5>
 			streams:  20, words: 12694
 		worklib.uvm_pkg:sv <0x4a8751cd>
 			streams:  23, words: 28809
-		worklib.uvm_pkg:sv <0x64b85df4>
+		worklib.uvm_pkg:sv <0x39a3455a>
 			streams:  21, words: 13816
 		worklib.uvm_pkg:sv <0x2973374b>
 			streams:  23, words: 27791
-		worklib.uvm_pkg:sv <0x1788fbea>
+		worklib.uvm_pkg:sv <0x0fcf998a>
 			streams:  20, words: 12694
 		worklib.uvm_pkg:sv <0x3f907b4a>
 			streams:  23, words: 24424
-		worklib.uvm_pkg:sv <0x0a64dafc>
+		worklib.uvm_pkg:sv <0x37c65626>
 			streams:  20, words: 12694
 		worklib.uvm_pkg:sv <0x5afb1085>
 			streams:  23, words: 28468
-		worklib.uvm_pkg:sv <0x758448a3>
+		worklib.uvm_pkg:sv <0x5b9b59b0>
 			streams:  21, words: 13117
 		worklib.uvm_pkg:sv <0x40d4e01f>
 			streams:  23, words: 23963
-		worklib.uvm_pkg:sv <0x27c91cc1>
+		worklib.uvm_pkg:sv <0x6e5c88db>
 			streams:  21, words: 13117
 		worklib.uvm_pkg:sv <0x3c8c20f1>
 			streams:  23, words: 23041
-		worklib.uvm_pkg:sv <0x1620473b>
+		worklib.uvm_pkg:sv <0x3f00679f>
 			streams:  21, words: 13117
 		worklib.uvm_pkg:sv <0x618f9356>
 			streams:  23, words: 29358
-		worklib.uvm_pkg:sv <0x01ec6bbc>
+		worklib.uvm_pkg:sv <0x24e93b24>
 			streams:  21, words: 13117
 		worklib.uvm_pkg:sv <0x371f42b5>
 			streams:  23, words: 33633
-		worklib.uvm_pkg:sv <0x4d849595>
+		worklib.uvm_pkg:sv <0x6f1e5d95>
 			streams:  22, words: 13967
 		worklib.uvm_pkg:sv <0x1c8149e5>
 			streams:  23, words: 37657
-		worklib.uvm_pkg:sv <0x1773ac19>
+		worklib.uvm_pkg:sv <0x427d8a99>
 			streams:  20, words: 12694
 		worklib.uvm_pkg:sv <0x3ae6626c>
 			streams:  23, words: 30781
-		worklib.uvm_pkg:sv <0x7a108887>
+		worklib.uvm_pkg:sv <0x30367455>
 			streams:  21, words: 13117
 		worklib.uvm_pkg:sv <0x6ac57ccd>
 			streams:  23, words: 26353
-		worklib.uvm_pkg:sv <0x5b33b959>
+		worklib.uvm_pkg:sv <0x440ce953>
 			streams:  21, words: 13117
 		worklib.uvm_pkg:sv <0x0c93be8f>
 			streams:  23, words: 34964
-		worklib.uvm_pkg:sv <0x4919c4d1>
+		worklib.uvm_pkg:sv <0x44e595e7>
 			streams:  21, words: 13117
 		worklib.uvm_pkg:sv <0x420ec01a>
 			streams:  23, words: 35403
-		worklib.uvm_pkg:sv <0x3a49be48>
+		worklib.uvm_pkg:sv <0x50256c5d>
 			streams:  20, words: 12694
 		worklib.uvm_pkg:sv <0x2d9f6902>
 			streams:  24, words: 53104
-		worklib.uvm_pkg:sv <0x3cd89c28>
+		worklib.uvm_pkg:sv <0x2e24ec35>
 			streams:  20, words: 12694
 		worklib.uvm_pkg:sv <0x2ac52ed1>
 			streams:  23, words: 40166
-		worklib.uvm_pkg:sv <0x60cc0764>
+		worklib.uvm_pkg:sv <0x2976d303>
 			streams:  20, words: 12694
 		worklib.uvm_pkg:sv <0x19f110e0>
 			streams:  22, words: 20706
-		worklib.uvm_pkg:sv <0x4a3f8496>
+		worklib.uvm_pkg:sv <0x038550f1>
 			streams:  20, words: 12694
 		worklib.uvm_pkg:sv <0x42d5206a>
 			streams:  22, words: 20706
 		worklib.phy_agent_pkg:sv <0x4b98e815>
 			streams:  22, words: 17932
-		worklib.uvm_pkg:sv <0x625fb16d>
+		worklib.uvm_pkg:sv <0x5e140a9f>
 			streams:  21, words: 13117
 		worklib.uvm_pkg:sv <0x2c7e0ec6>
 			streams:  23, words: 26432
-		worklib.uvm_pkg:sv <0x6d5751f2>
+		worklib.uvm_pkg:sv <0x2395eefa>
 			streams:  21, words: 13013
 		worklib.uvm_pkg:sv <0x4f5404e9>
 			streams:  22, words: 20765
 		worklib.phy_agent_pkg:sv <0x629c6c8a>
 			streams:  23, words: 21839
-		worklib.uvm_pkg:sv <0x6d4756f6>
+		worklib.uvm_pkg:sv <0x72bac0f8>
 			streams:  21, words: 13080
 		worklib.phy_agent_pkg:sv <0x5bef9e8d>
 			streams:  23, words: 28876
-		worklib.uvm_pkg:sv <0x386dab7d>
+		worklib.uvm_pkg:sv <0x0a594ee2>
 			streams:  20, words: 12694
 		worklib.uvm_pkg:sv <0x224218b0>
-			streams:  23, words: 22580
-		worklib.uvm_pkg:sv <0x23f4466f>
+			streams:  23, words: 23968
+		worklib.uvm_pkg:sv <0x07a8535d>
 			streams:  20, words: 12694
-		worklib.usb_pl_test_pkg:sv <0x6d271149>
+		worklib.usb_pl_test_pkg:sv <0x38298efe>
 			streams:  20, words: 12534
 		worklib.uvm_pkg:sv <0x4e6e8954>
 			streams:  23, words: 30117
 		worklib.phy_agent_pkg:sv <0x0c2335ec>
 			streams:  29, words: 36442
-		worklib.uvm_pkg:sv <0x29b2a4a9>
+		worklib.uvm_pkg:sv <0x78368e2b>
 			streams:  21, words: 13355
-		worklib.usb_pl_test_pkg:sv <0x05884709>
+		worklib.usb_pl_test_pkg:sv <0x378b9a06>
 			streams:  19, words: 12004
 		worklib.uvm_pkg:sv <0x090e8176>
 			streams:  24, words: 25861
@@ -443,111 +443,111 @@ xmelab: *W,LVLFNC (../env/usb_pl_sb_core.sv,722|12): Unexpected result possible 
 			streams:  24, words: 41770
 		worklib.phy_agent_pkg:sv <0x1bcd3433>
 			streams:  41, words: 82984
-		worklib.uvm_pkg:sv <0x43a27b3a>
+		worklib.uvm_pkg:sv <0x6018438f>
 			streams:  21, words: 13457
 		worklib.uvm_pkg:sv <0x4ec8da47>
 			streams:  24, words: 32796
-		worklib.uvm_pkg:sv <0x2598fcab>
+		worklib.uvm_pkg:sv <0x54809c9b>
 			streams:  21, words: 13457
 		worklib.uvm_pkg:sv <0x27f53cbd>
 			streams:  23, words: 33475
-		worklib.uvm_pkg:sv <0x1f9d3952>
+		worklib.uvm_pkg:sv <0x684af6f8>
 			streams:  21, words: 13643
 		worklib.uvm_pkg:sv <0x53ce297b>
 			streams:  23, words: 36866
-		worklib.uvm_pkg:sv <0x67151a06>
+		worklib.uvm_pkg:sv <0x33548a84>
 			streams:  21, words: 16314
 		worklib.uvm_pkg:sv <0x0a56b20d>
 			streams:  23, words: 42909
-		worklib.uvm_pkg:sv <0x262ff365>
+		worklib.uvm_pkg:sv <0x39f41dc2>
 			streams:  21, words: 13444
 		worklib.uvm_pkg:sv <0x34817a5c>
 			streams:  23, words: 44390
-		worklib.uvm_pkg:sv <0x4822e188>
+		worklib.uvm_pkg:sv <0x31b4086d>
 			streams:  21, words: 13444
 		worklib.uvm_pkg:sv <0x42306115>
 			streams:  23, words: 30773
-		worklib.uvm_pkg:sv <0x786130ed>
+		worklib.uvm_pkg:sv <0x0fb6ff47>
 			streams:  21, words: 13444
 		worklib.uvm_pkg:sv <0x7d98f749>
 			streams:  23, words: 26356
-		worklib.uvm_pkg:sv <0x43bcc307>
+		worklib.uvm_pkg:sv <0x6370614a>
 			streams:  21, words: 13528
 		worklib.uvm_pkg:sv <0x600840d8>
 			streams:  23, words: 35869
-		worklib.uvm_pkg:sv <0x31065a96>
+		worklib.uvm_pkg:sv <0x2c8871af>
 			streams:  21, words: 13457
 		worklib.uvm_pkg:sv <0x62577e2a>
 			streams:  23, words: 31149
-		worklib.uvm_pkg:sv <0x3b186e4d>
+		worklib.uvm_pkg:sv <0x338ecb97>
 			streams:  21, words: 13444
 		worklib.uvm_pkg:sv <0x650d18f6>
 			streams:  23, words: 30321
-		worklib.uvm_pkg:sv <0x33dcb570>
+		worklib.uvm_pkg:sv <0x039963a7>
 			streams:  21, words: 13457
 		worklib.uvm_pkg:sv <0x3e43d6bf>
 			streams:  24, words: 32796
-		worklib.uvm_pkg:sv <0x49b99e64>
+		worklib.uvm_pkg:sv <0x168e0036>
 			streams:  21, words: 13457
 		worklib.uvm_pkg:sv <0x5d8b681a>
 			streams:  24, words: 41403
-		worklib.uvm_pkg:sv <0x71fb58f8>
+		worklib.uvm_pkg:sv <0x00b8e71b>
 			streams:  21, words: 13457
 		worklib.uvm_pkg:sv <0x158e0626>
 			streams:  23, words: 31146
-		worklib.uvm_pkg:sv <0x132cb609>
+		worklib.uvm_pkg:sv <0x2a46c5c8>
 			streams:  21, words: 13457
 		worklib.uvm_pkg:sv <0x350e86c4>
 			streams:  23, words: 28984
-		worklib.uvm_pkg:sv <0x5c845eaa>
+		worklib.uvm_pkg:sv <0x417a58ad>
 			streams:  21, words: 13457
 		worklib.uvm_pkg:sv <0x6f659a78>
 			streams:  23, words: 30773
-		worklib.uvm_pkg:sv <0x3aa82f88>
+		worklib.uvm_pkg:sv <0x7223d775>
 			streams:  21, words: 16317
 		worklib.uvm_pkg:sv <0x490522cf>
 			streams:  23, words: 38203
-		worklib.uvm_pkg:sv <0x16d648d3>
+		worklib.uvm_pkg:sv <0x47fb3e9e>
 			streams:  21, words: 14794
 		worklib.uvm_pkg:sv <0x1f80bcc9>
 			streams:  23, words: 38673
-		worklib.uvm_pkg:sv <0x44fd7ecb>
+		worklib.uvm_pkg:sv <0x1a90dfce>
 			streams:  21, words: 14787
 		worklib.uvm_pkg:sv <0x2d7fa264>
 			streams:  24, words: 36362
-		worklib.uvm_pkg:sv <0x7fb9008c>
+		worklib.uvm_pkg:sv <0x539543bb>
 			streams:  21, words: 14787
 		worklib.uvm_pkg:sv <0x3ac7069b>
 			streams:  23, words: 29710
-		worklib.uvm_pkg:sv <0x1c30459b>
+		worklib.uvm_pkg:sv <0x4871d519>
 			streams:  21, words: 14787
 		worklib.uvm_pkg:sv <0x31846fc2>
 			streams:  23, words: 27471
-		worklib.uvm_pkg:sv <0x771fd364>
+		worklib.uvm_pkg:sv <0x0c1dc601>
 			streams:  21, words: 14787
 		worklib.uvm_pkg:sv <0x0f37b087>
 			streams:  23, words: 40907
-		worklib.uvm_pkg:sv <0x0e495699>
+		worklib.uvm_pkg:sv <0x00f26d2e>
 			streams:  21, words: 14787
 		worklib.uvm_pkg:sv <0x77eca5f9>
 			streams:  23, words: 39000
-		worklib.uvm_pkg:sv <0x799a3d62>
+		worklib.uvm_pkg:sv <0x75457cf6>
 			streams:  21, words: 14787
-		worklib.usb_pl_test_pkg:sv <0x5a0e8bb3>
+		worklib.usb_pl_test_pkg:sv <0x5e38b931>
 			streams:  32, words: 63433
-		worklib.usb_pl_test_pkg:sv <0x15bf5d30>
+		worklib.usb_pl_test_pkg:sv <0x65bc07ef>
 			streams:  21, words: 21423
-		worklib.uvm_pkg:sv <0x2b764c79>
+		worklib.uvm_pkg:sv <0x53b70917>
 			streams:  76, words: 102378
-		worklib.uvm_pkg:sv <0x0a117148>
+		worklib.uvm_pkg:sv <0x5bf9a45c>
 			streams:  22, words: 20468
-		worklib.uvm_pkg:sv <0x45800db5>
+		worklib.uvm_pkg:sv <0x24881bf5>
 			streams:  76, words: 101432
-		worklib.uvm_pkg:sv <0x093ed8ca>
+		worklib.uvm_pkg:sv <0x460ac0de>
 			streams:  22, words: 20566
-		worklib.uvm_pkg:sv <0x70add70d>
+		worklib.uvm_pkg:sv <0x7e88cb41>
 			streams:  23, words: 32315
-		worklib.uvm_pkg:sv <0x5b86a9eb>
+		worklib.uvm_pkg:sv <0x17de8136>
 			streams:  47, words: 56821
 		worklib.uvm_pkg:sv <0x158d3bf8>
 			streams:  76, words: 99877
@@ -581,8 +581,8 @@ xmelab: *W,LVLFNC (../env/usb_pl_sb_core.sv,722|12): Unexpected result possible 
 			streams:  34, words: 28140
 		worklib.uvm_pkg:sv <0x736f3f23>
 			streams: 158, words: 390244
-		worklib.uvm_pkg:sv <0x4b39438e>
-			streams:  23, words: 39486
+		worklib.uvm_pkg:sv <0x7458466d>
+			streams:  23, words: 38962
 		worklib.phy_agent_pkg:sv <0x1fbbbf1c>
 			streams:  44, words: 79705
 		worklib.phy_agent_pkg:sv <0x14dd1292>
@@ -732,10 +732,10 @@ UVM_INFO /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/b
 UVM_INFO /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/seq/uvm_sequencer_base.svh(1385) @ 0: uvm_test_top.env.phy.sqr [PHASESEQ] No default phase sequence for phase 'shutdown'
 UVM_INFO /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/base/uvm_phase.svh(1227) @ 0: reporter [PH_READY_TO_END] Phase 'uvm.uvm_sched.shutdown' (id=3131) PHASE READY TO END
 UVM_INFO /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/seq/uvm_sequencer_base.svh(1385) @ 0: uvm_test_top.env.phy.sqr [PHASESEQ] No default phase sequence for phase 'post_shutdown'
-UVM_INFO ../tests/usb_pl_seq_tests.sv(1651) @ 24999: uvm_test_top [FS_BULK_IN_ZLP] EP1 configured as Full-Speed Bulk IN, MPS=64
+UVM_INFO ../tests/usb_pl_seq_tests.sv(1645) @ 24999: uvm_test_top [FS_BULK_IN_ZLP] EP1 configured as Full-Speed Bulk IN, MPS=64
 UVM_INFO ../agents/ep_agent/ep_model.sv(515) @ 24999: uvm_test_top.env.ep.ep_m [STALL_DEBUG] ep=0 pid=1 init=1 halted=0 expected_stalled=0
-UVM_INFO ../agents/phy_agent/usb_bulk_sequence_lib.sv(1720) @ 24999: uvm_test_top.env.phy.sqr@@bulk_in_fs_zlp_seq [FS_BULK_IN_ZLP] Starting Full-Speed Bulk IN Zero-Length Packet Test
-UVM_INFO ../agents/phy_agent/usb_bulk_sequence_lib.sv(1741) @ 24999: uvm_test_top.env.phy.sqr@@bulk_in_fs_zlp_seq [FS_BULK_IN_ZLP] Expecting DATA0 with zero payload bytes
+UVM_INFO ../agents/phy_agent/usb_bulk_sequence_lib.sv(1721) @ 24999: uvm_test_top.env.phy.sqr@@bulk_in_fs_zlp_seq [FS_BULK_IN_ZLP] Starting Full-Speed Bulk IN ZLP Test
+UVM_INFO ../agents/phy_agent/usb_bulk_sequence_lib.sv(1746) @ 24999: uvm_test_top.env.phy.sqr@@bulk_in_fs_zlp_seq [FS_BULK_IN_ZLP] STEP 1: Expecting DATA0 with zero payload bytes
 UVM_INFO ../agents/ep_agent/ep_model.sv(515) @ 24999: uvm_test_top.env.ep.ep_m [STALL_DEBUG] ep=1 pid=9 init=1 halted=0 expected_stalled=0
 UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 74997: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=1 EOP=0 BYTE=0x69 VALID=1
 UVM_INFO ../agents/ep_agent/ep_model.sv(515) @ 91663: uvm_test_top.env.ep.ep_m [STALL_DEBUG] ep=1 pid=9 init=1 halted=0 expected_stalled=0
@@ -846,173 +846,43 @@ UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 1691599: uvm_test_top.env.phy.
 UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 1708265: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
 UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 1724931: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
 UVM_INFO ../agents/phy_agent/usb_packet_sequence_lib.sv(534) @ 1724931: uvm_test_top.env.phy.sqr@@bulk_in_fs_zlp_seq [USB_RSP] DUT response (1 bytes): 5a
-UVM_ERROR ../agents/phy_agent/usb_seq_common.sv(263) @ 1724931: uvm_test_top.env.phy.sqr@@bulk_in_fs_zlp_seq [FS_BULK_IN_ZLP_DATA0] expected DATA PID c3, got kind=RSP_NAK
-UVM_ERROR ../agents/phy_agent/usb_bulk_sequence_lib.sv(1752) @ 1724931: uvm_test_top.env.phy.sqr@@bulk_in_fs_zlp_seq [FS_BULK_IN_ZLP] ZLP must contain exactly PID and two CRC16 bytes
-UVM_INFO ../agents/phy_agent/usb_bulk_sequence_lib.sv(1768) @ 1724931: uvm_test_top.env.phy.sqr@@bulk_in_fs_zlp_seq [FS_BULK_IN_ZLP] Expecting DATA1 after ZLP ACK
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 1741597: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 1758263: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 1774929: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 1791595: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 1808261: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 1824927: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 1841593: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 1858259: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 1874925: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 1891591: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 1908257: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 1924923: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 1941589: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 1958255: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 1974921: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 1991587: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2008253: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/ep_agent/ep_model.sv(515) @ 2008253: uvm_test_top.env.ep.ep_m [STALL_DEBUG] ep=1 pid=9 init=1 halted=0 expected_stalled=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2024919: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=1 EOP=0 BYTE=0x69 VALID=1
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2041585: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2058251: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2074917: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2091583: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2108249: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2124915: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2141581: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2158247: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2174913: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2191579: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2208245: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2224911: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2241577: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2258243: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2274909: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2291575: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2308241: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2324907: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2341573: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2358239: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2374905: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2391571: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2408237: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2424903: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2441569: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2458235: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2474901: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2491567: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2508233: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2524899: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2541565: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2558231: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2574897: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2591563: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2608229: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2624895: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2641561: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2658227: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2674893: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2691559: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x81 VALID=1
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2708225: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2724891: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2741557: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2758223: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2774889: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2791555: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2808221: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2824887: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2841553: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2858219: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2874885: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2891551: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2908217: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2924883: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2941549: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2958215: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2974881: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2991547: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3008213: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3024879: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3041545: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3058211: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3074877: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3091543: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3108209: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3124875: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3141541: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3158207: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3174873: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3191539: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3208205: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3224871: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3241537: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3258203: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3274869: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3291535: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3308201: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3324867: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3341533: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3358199: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=1 BYTE=0x58 VALID=1
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3374865: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3391531: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/ep_agent/ep_model.sv(515) @ 3408197: uvm_test_top.env.ep.ep_m [STALL_DEBUG] ep=1 pid=9 init=1 halted=0 expected_stalled=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3408197: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/ep_agent/ep_model.sv(622) @ 3424863: uvm_test_top.env.ep.ep_m [EP_PID_DEBUG] TIME=3425000 PID=9 endpoint_address=1 tgt_ep=1 rx_st=0
-UVM_INFO ../agents/ep_agent/ep_model.sv(515) @ 3424863: uvm_test_top.env.ep.ep_m [STALL_DEBUG] ep=1 pid=9 init=1 halted=0 expected_stalled=0
-UVM_INFO ../agents/ep_agent/ep_model.sv(515) @ 3424863: uvm_test_top.env.ep.ep_m [STALL_DEBUG] ep=1 pid=9 init=1 halted=0 expected_stalled=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3424863: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3441529: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3458195: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3474861: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3491527: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3508193: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3524859: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3541525: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_ERROR @ 3558191: uvm_test_top.env.scoreboard [SB_RESP_KIND] [clk 214] DUT answered NAK but the legal answers are {DATA(DATA0 zlp) } (send_zlp -> zero length DATA)  [ep1 FS BULK]
-UVM_INFO ../agents/phy_agent/phy_monitor.sv(69) @ 3558191: uvm_test_top.env.phy.mon [PHY_MON] DUT response (1 bytes): 5a
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3558191: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3574857: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3591523: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3608189: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3624855: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3641521: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3658187: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3674853: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
-UVM_INFO ../agents/phy_agent/usb_packet_sequence_lib.sv(534) @ 3674853: uvm_test_top.env.phy.sqr@@bulk_in_fs_zlp_seq [USB_RSP] DUT response (1 bytes): 5a
-UVM_ERROR ../agents/phy_agent/usb_seq_common.sv(263) @ 3674853: uvm_test_top.env.phy.sqr@@bulk_in_fs_zlp_seq [FS_BULK_IN_ZLP_DATA1] expected DATA PID 4b, got kind=RSP_NAK
-UVM_INFO ../agents/phy_agent/usb_bulk_sequence_lib.sv(1777) @ 3674853: uvm_test_top.env.phy.sqr@@bulk_in_fs_zlp_seq [FS_BULK_IN_ZLP] PASS: Full-Speed Bulk IN ZLP Test completed
-UVM_INFO /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/base/uvm_objection.svh(1245) @ 3774853: reporter [TEST_DONE] All end-of-test objections have been dropped. Calling stop tasks
-UVM_INFO /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/base/uvm_objection.svh(1268) @ 3774853: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
-UVM_INFO /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/base/uvm_phase.svh(1211) @ 3774853: reporter [PH/TRC/EXE/ALLDROP] Phase 'common.run' (id=2150) PHASE EXIT ALL_DROPPED
-UVM_INFO /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/base/uvm_phase.svh(1227) @ 3774853: reporter [PH_READY_TO_END] Phase 'common.run' (id=2150) PHASE READY TO END
-UVM_INFO /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/base/uvm_phase.svh(1227) @ 3774853: reporter [PH_READY_TO_END] Phase 'uvm.uvm_sched.post_shutdown' (id=3190) PHASE READY TO END
-UVM_INFO ../agents/ep_agent/ep_model.sv(1231) @ 3774853: uvm_test_top.env.ep.ep_m [EP_MODEL] USB2 EP model [CTRL/BULK/INT/ISO] | OUT ok=0 dup=0 drop=0 | SETUP=0 | IN acked=0 resend=0 | unexpected=0
-UVM_INFO ../agents/phy_agent/phy_driver.sv(154) @ 3774853: uvm_test_top.env.phy.drv [phy_driver] PHY driver execution completed
-UVM_INFO ../agents/phy_agent/phy_monitor.sv(80) @ 3774853: uvm_test_top.env.phy.mon [phy_monitor] PHY monitor execution completed
-UVM_INFO ../env/usb_pl_scoreboard.sv(229) @ 3774853: uvm_test_top.env.scoreboard [usb_pl_scoreboard] rule statistics
+UVM_ERROR ../agents/phy_agent/usb_bulk_sequence_lib.sv(1753) @ 1724931: uvm_test_top.env.phy.sqr@@bulk_in_fs_zlp_seq [FS_BULK_IN_ZLP] Expected DATA0 ZLP, received RSP_NAK
+UVM_INFO /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/base/uvm_objection.svh(1245) @ 1824931: reporter [TEST_DONE] All end-of-test objections have been dropped. Calling stop tasks
+UVM_INFO /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/base/uvm_objection.svh(1268) @ 1824931: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/base/uvm_phase.svh(1211) @ 1824931: reporter [PH/TRC/EXE/ALLDROP] Phase 'common.run' (id=2150) PHASE EXIT ALL_DROPPED
+UVM_INFO /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/base/uvm_phase.svh(1227) @ 1824931: reporter [PH_READY_TO_END] Phase 'common.run' (id=2150) PHASE READY TO END
+UVM_INFO /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/base/uvm_phase.svh(1227) @ 1824931: reporter [PH_READY_TO_END] Phase 'uvm.uvm_sched.post_shutdown' (id=3190) PHASE READY TO END
+UVM_INFO ../agents/ep_agent/ep_model.sv(1231) @ 1824931: uvm_test_top.env.ep.ep_m [EP_MODEL] USB2 EP model [CTRL/BULK/INT/ISO] | OUT ok=0 dup=0 drop=0 | SETUP=0 | IN acked=0 resend=0 | unexpected=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(154) @ 1824931: uvm_test_top.env.phy.drv [phy_driver] PHY driver execution completed
+UVM_INFO ../agents/phy_agent/phy_monitor.sv(80) @ 1824931: uvm_test_top.env.phy.mon [phy_monitor] PHY monitor execution completed
+UVM_INFO ../env/usb_pl_scoreboard.sv(229) @ 1824931: uvm_test_top.env.scoreboard [usb_pl_scoreboard] rule statistics
   rule id                  checks   failures
   ------------------------------------------
-  SB_HS_ONLY                    2          0
-  SB_OUT_FRAME                223          0
-  SB_RESP_EARLY                 2          0
-  SB_RESP_KIND                  2          2
-  SB_RESP_LATE                  2          0
+  SB_HS_ONLY                    1          0
+  SB_OUT_FRAME                106          0
+  SB_RESP_EARLY                 1          0
+  SB_RESP_KIND                  1          1
+  SB_RESP_LATE                  1          0
   SB_RST_TX                     4          0
-  SB_SETUP_FRAME              223          0
-  SB_STIM_BYTE                  2          0
-  SB_STIM_EOP                  61          0
-  SB_STIM_GAP                   1          0
-  SB_STIM_IDLE                 61          0
-  SB_STIM_SOP                   2          0
-  SB_STIM_TAIL                  2          0
-  SB_TX_COLLISION             223          0
-  SB_TX_HS_FRAME                2          0
-  SB_TX_SHAPE                   2          0
-  SB_X_EP                     221          0
-  SB_X_TX                     221          0
+  SB_SETUP_FRAME              106          0
+  SB_STIM_BYTE                  1          0
+  SB_STIM_EOP                  25          0
+  SB_STIM_IDLE                 25          0
+  SB_STIM_SOP                   1          0
+  SB_STIM_TAIL                  1          0
+  SB_TX_COLLISION             106          0
+  SB_TX_HS_FRAME                1          0
+  SB_TX_SHAPE                   1          0
+  SB_X_EP                     104          0
+  SB_X_TX                     104          0
   ------------------------------------------
-  total                      1256          2
-  host packets: IN=2 
-  DUT packets : NAK=2 
-  addressed transactions by speed  LS=0 FS=2 HS=0
-  addressed transactions by type   CTRL=0 BULK=0 INT=2 ISO=0
+  total                       589          1
+  host packets: IN=1 
+  DUT packets : NAK=1 
+  addressed transactions by speed  LS=0 FS=1 HS=0
+  addressed transactions by type   CTRL=0 BULK=0 INT=1 ISO=0
 
-UVM_INFO ../env/usb_pl_scoreboard.sv(233) @ 3774853: uvm_test_top.env.scoreboard [usb_pl_scoreboard] SCOREBOARD FAILED: 2 errors, 0 warnings
+UVM_INFO ../env/usb_pl_scoreboard.sv(233) @ 1824931: uvm_test_top.env.scoreboard [usb_pl_scoreboard] SCOREBOARD FAILED: 1 errors, 0 warnings
 
 --- UVM Report catcher Summary ---
 
@@ -1027,32 +897,30 @@ Number of caught UVM_WARNING reports :    0
 --- UVM Report Summary ---
 
 ** Report counts by severity
-UVM_INFO :  283
+UVM_INFO :  157
 UVM_WARNING :    1
-UVM_ERROR :    5
+UVM_ERROR :    2
 UVM_FATAL :    0
 ** Report counts by id
 [EP_MODEL]     1
-[EP_PID_DEBUG]     2
+[EP_PID_DEBUG]     1
 [EP_RUN_DEBUG]     2
-[FS_BULK_IN_ZLP]     6
-[FS_BULK_IN_ZLP_DATA0]     1
-[FS_BULK_IN_ZLP_DATA1]     1
+[FS_BULK_IN_ZLP]     4
 [PH/TRC/EXE/ALLDROP]     1
 [PHASESEQ]    13
-[PHY_MON]     2
+[PHY_MON]     1
 [PH_READY_TO_END]    13
 [RNTST]     1
 [RX_PATH_START]     1
-[SB_RESP_KIND]     2
-[STALL_DEBUG]    14
+[SB_RESP_KIND]     1
+[STALL_DEBUG]    10
 [TEST_DONE]     2
-[USB_RSP]     2
+[USB_RSP]     1
 [UVMTOP]     1
-[phy_driver]   219
+[phy_driver]   102
 [phy_monitor]     2
 [usb_pl_scoreboard]     3
-Simulation complete via $finish(1) at time 3774853 PS + 44
+Simulation complete via $finish(1) at time 1824931 PS + 44
 /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/base/uvm_root.svh:457     $finish;
 xcelium> exit
-TOOL:	xrun(64)	20.09-s009: Exiting on Mar 19, 2023 at 11:43:22 IST  (total: 00:00:07)
+TOOL:	xrun(64)	20.09-s009: Exiting on Mar 19, 2023 at 12:00:41 IST  (total: 00:00:06)
